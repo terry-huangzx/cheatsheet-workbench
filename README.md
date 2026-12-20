@@ -35,6 +35,8 @@
 
 完整流程见 [`docs/workflow.md`](docs/workflow.md)，每个阶段都写了要做什么、产出什么、怎么检查。
 
+**最重要的一份文档是 [`docs/writing-for-humans.md`](docs/writing-for-humans.md)**：怎么写才能让学生真的看得懂。它是一整个学期里，每次指着 Claude 写的东西说「看不懂」「错了」之后定下的规则，包括先讲动机、每个符号讲清楚、小数字例子、一个概念集中一处、只说有出处的话，以及 Markdown 公式会静默失效的地方。讲义还没理顺的话，可以先用 [`prompts/extra-study-notes.md`](prompts/extra-study-notes.md) 逐讲做学习笔记。
+
 ## 工作台
 
 <kbd>点</kbd> 选中一个最小单位：**一个汉字、一个英文词、一个标点、一整个公式、一张图**。
@@ -77,14 +79,15 @@ python3 tools/wb.py export  build/workbench.html build/clean.html --marks marks.
 
 ```
 CLAUDE.md              给 Claude 的总指令（流程 + 硬规则）
+docs/writing-for-humans.md  怎么写才让人看得懂（一学期被纠正出来的写法，最重要）
 docs/workflow.md       七个阶段的完整说明
 docs/analysis.md       阶段 2：怎么从笔记和往年题决定放什么
 docs/authoring-spec.md 阶段 3：cheatsheet HTML 的写法规范
 docs/workbench.md      工作台用法、标记格式、Claude 怎么读标记和改源文件
 docs/lessons.md        第一次实战踩过的坑
-prompts/               每个阶段可以直接贴给 Claude 的提示词
+prompts/               每个阶段可以直接贴给 Claude 的提示词（含可选的「先做学习笔记」）
 template/cheatsheet.html  起始模板（Letter / 4 栏 / 6pt）
 examples/demo/         完整演示（中文，三栏）：源文件、工作台、标记、导出的 PDF
 examples/demo-en/      英文高密度演示（四栏一页，约 3000 词）
-tools/                 render_math.mjs、wb.py、workbench/（编辑器本体）
+tools/                 render_math.mjs、wb.py、mdcheck.py（Markdown 公式格式自检）、workbench/（编辑器本体）
 ```

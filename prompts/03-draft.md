@@ -1,6 +1,6 @@
 # 阶段 3 · 初稿
 
-按确认过的大纲，从 `template/cheatsheet.html` 开始写 `draft/cheatsheet.html`，格式见 `docs/authoring-spec.md`：
+按确认过的大纲，从 `template/cheatsheet.html` 开始写 `draft/cheatsheet.html`。格式见 `docs/authoring-spec.md`，写法见 `docs/writing-for-humans.md` 第 11 节：
 
 - 每条内容后面加 `<small class="src">L? p.?</small>`；
 - 每写完一节就对照原文核实公式、符号、条件和数字；

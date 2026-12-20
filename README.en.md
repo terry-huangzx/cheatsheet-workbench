@@ -35,6 +35,8 @@ print ◀─ ⑦ export PDF ◀─ ⑥ Claude edits the source ◀─ ⑤ you ma
 
 The full workflow is in [`docs/workflow.md`](docs/workflow.md): for every stage, what to do, what it produces and how to check it.
 
+**The most important doc is [`docs/writing-for-humans.md`](docs/writing-for-humans.md)**: how to write so a student actually understands. Every rule in it was set after the student pointed at something Claude wrote and said "I don't get this" or "this is wrong" over a whole semester. Among them: motivation first, explain every symbol, tiny numeric examples, one concept in one place, only claims with a source, and the places where Markdown math silently breaks. If your lecture notes are still a mess, start with [`prompts/extra-study-notes.md`](prompts/extra-study-notes.md) to turn each lecture into study notes.
+
 > The docs and prompts are written in Chinese. Claude reads them fine either way and will talk to you in whatever language you write in.
 
 ## The workbench
@@ -79,14 +81,15 @@ Requires Python 3.9+, Node 18+ and Google Chrome (or Chromium; set its path with
 
 ```
 CLAUDE.md              Master instructions for Claude (workflow + hard rules)
+docs/writing-for-humans.md  How to write so a student actually understands (a semester of corrections; the most important doc)
 docs/workflow.md       The seven stages in full
 docs/analysis.md       Stage 2: deciding what goes in, from notes and past exams
 docs/authoring-spec.md Stage 3: how to write the cheatsheet HTML
 docs/workbench.md      Workbench usage, mark format, how Claude reads marks and edits the source
 docs/lessons.md        Pitfalls from the first real run
-prompts/               Ready-to-paste prompts for each stage
+prompts/               Ready-to-paste prompts for each stage (plus an optional "make study notes first")
 template/cheatsheet.html  Starter template (Letter / 4 columns / 6pt)
 examples/demo/         Full demo (Chinese, 3 columns): source, workbench, marks, exported PDF
 examples/demo-en/      Dense English demo (4 columns, one page, ~3000 words)
-tools/                 render_math.mjs, wb.py, workbench/ (the editor itself)
+tools/                 render_math.mjs, wb.py, mdcheck.py (Markdown math format check), workbench/ (the editor itself)
 ```
