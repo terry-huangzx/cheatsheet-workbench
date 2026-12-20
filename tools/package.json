@@ -1,0 +1,7 @@
+{
+  "name": "cheatsheet-workbench-tools",
+  "private": true,
+  "type": "module",
+  "description": "KaTeX renderer for cheatsheet-workbench",
+  "dependencies": { "katex": "^0.16.11" }
+}

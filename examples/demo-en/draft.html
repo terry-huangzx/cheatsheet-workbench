@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Demo (EN) · Dense Statistics Cheatsheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* ===== page: Letter, 4 columns, 1 side, dense. Change size/margin/columns here and pass the same to wb.py build ===== */
+@page{size:letter;margin:4mm}
+html,body{margin:0;padding:0;background:#fff;color:#111}
+body{font:5.6pt/1.17 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.05pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet{column-count:4;column-gap:2mm;column-rule:.3px solid #bbb;column-fill:balance}
+@media print{#sheet{column-fill:auto}}
+/* ===== blocks ===== */
+h1{font-size:7.5pt;margin:0 0 .6mm;padding:0 0 .4mm;border-bottom:.8px solid #111}
+h2{font-size:6.2pt;margin:.9mm 0 .3mm;padding:.25mm .8mm;background:#dbe9fb;color:#0f3d7a;border-left:1.4px solid #1659ac;break-after:avoid;white-space:nowrap;overflow:hidden}
+h3{font-size:5.9pt;margin:.6mm 0 .1mm;break-after:avoid;border-bottom:.3px solid #9db8dc}
+p,li{margin:0 0 .25mm}
+ul,ol{margin:0 0 .4mm;padding-left:2.6mm}
+.eq{margin:.2mm 0 .4mm;padding-left:1mm;border-left:.6px solid #999;font-size:6.2pt}
+.eq .math-render{margin-right:1.5mm}
+table{border-collapse:collapse;width:100%;margin:.2mm 0 .4mm;font-size:5.3pt}
+th,td{border:.3px solid #aaa;padding:.15mm .5mm;vertical-align:top;text-align:left}
+th{background:#eee}
+tr{break-inside:avoid}
+code,pre{font:5.4pt/1.2 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:.2mm 0 .4mm;padding:.4mm .6mm;background:#f4f4f4;white-space:pre-wrap;break-inside:avoid}
+.pyq{border-top:.5px solid #888;padding:.4mm 0;break-inside:avoid}
+.pyqtitle{font-weight:700;margin:0 0 .2mm}
+.pyq p{margin:0 0 .25mm}
+.fig{break-inside:avoid;margin:.3mm 0}
+.fig svg{width:100%;height:auto;display:block}
+.note{color:#555}
+.src{color:#888;font-size:.85em;font-weight:400}
+b,strong{font-weight:700}
+.katex{font-size:.96em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5mm}
+.fig .lab{font-size:5pt;fill:#444}
+</style>
+</head>
+<body>
+<div id="sheet">
+
+<h1>Demo (EN) · Statistics, Regression &amp; Time Series — one dense page</h1>
+
+<h2>01 | Probability rules</h2>
+<p>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$; $P(A\mid B)=P(A\cap B)/P(B)$. Independent ⟺ $P(A\cap B)=P(A)P(B)$. Mutually exclusive events with positive probability are <b>never</b> independent.</p>
+<p>Total probability: $P(B)=\sum_k P(B\mid A_k)P(A_k)$ over a partition. Bayes: $P(A_k\mid B)=P(B\mid A_k)P(A_k)/P(B)$.</p>
+<p>Counting: ordered without replacement $n!/(n-k)!$; unordered $\binom nk$; with replacement, unordered $\binom{n+k-1}{k}$. Inclusion–exclusion for 3 sets adds back the triple intersection.</p>
+
+<h2>02 | Random variables &amp; moments</h2>
+<p>$E(aX+bY)=aEX+bEY$ always; $E(XY)=EX\,EY$ if independent. $\operatorname{Var}X=EX^2-(EX)^2$; $\operatorname{Var}(aX+b)=a^2\operatorname{Var}X$.</p>
+<p>$\operatorname{Var}(X\pm Y)=\operatorname{Var}X+\operatorname{Var}Y\pm2\operatorname{Cov}(X,Y)$; $\operatorname{Corr}=\operatorname{Cov}/(\sigma_X\sigma_Y)\in[-1,1]$, $=\pm1$ iff exactly linear.</p>
+<p>Tower: $EX=E[E(X\mid Y)]$. Total variance: $\operatorname{Var}X=E\operatorname{Var}(X\mid Y)+\operatorname{Var}E(X\mid Y)$.</p>
+<p>MGF $M(t)=Ee^{tX}$: $EX^k=M^{(k)}(0)$; sum of independent ⇒ product of MGFs; same MGF near 0 ⇒ same distribution.</p>
+<p>Transform: $Y=g(X)$ monotone ⇒ $f_Y(y)=f_X(g^{-1}(y))\,|dg^{-1}/dy|$. CDF method otherwise: $F_Y(y)=P(g(X)\le y)$.</p>
+<p>Vector: $E(AX)=A\mu$, $\operatorname{Var}(AX)=A\Sigma A^\top$, $\operatorname{Cov}(AX,BX)=A\Sigma B^\top$.</p>
+
+<h2>03 | Distributions</h2>
+<table>
+<tr><th>Dist.</th><th>pmf / pdf</th><th>Mean</th><th>Var</th></tr>
+<tr><td>Bern(p)</td><td>$p^x(1-p)^{1-x}$</td><td>$p$</td><td>$pq$</td></tr>
+<tr><td>Bin(n,p)</td><td>$\binom nx p^xq^{n-x}$</td><td>$np$</td><td>$npq$</td></tr>
+<tr><td>Geom(p)</td><td>$q^{x-1}p,\;x\ge1$</td><td>$1/p$</td><td>$q/p^2$</td></tr>
+<tr><td>NegBin(r,p)</td><td>$\binom{x-1}{r-1}p^rq^{x-r}$</td><td>$r/p$</td><td>$rq/p^2$</td></tr>
+<tr><td>Hypergeo</td><td>$\binom Kx\binom{N-K}{n-x}/\binom Nn$</td><td>$nK/N$</td><td>×$\frac{N-n}{N-1}$</td></tr>
+<tr><td>Pois(λ)</td><td>$e^{-\lambda}\lambda^x/x!$</td><td>$\lambda$</td><td>$\lambda$</td></tr>
+<tr><td>Unif(a,b)</td><td>$1/(b-a)$</td><td>$\frac{a+b}2$</td><td>$\frac{(b-a)^2}{12}$</td></tr>
+<tr><td>Exp(λ)</td><td>$\lambda e^{-\lambda x}$</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td></tr>
+<tr><td>Gamma(α,λ)</td><td>$\frac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}$</td><td>$\alpha/\lambda$</td><td>$\alpha/\lambda^2$</td></tr>
+<tr><td>Beta(a,b)</td><td>$\frac{x^{a-1}(1-x)^{b-1}}{B(a,b)}$</td><td>$\frac a{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td></tr>
+<tr><td>N(μ,σ²)</td><td>$\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
+<tr><td>$\chi^2_k$</td><td>Gamma(k/2, 1/2)</td><td>$k$</td><td>$2k$</td></tr>
+<tr><td>$t_k$</td><td>$Z/\sqrt{V/k}$</td><td>0 (k>1)</td><td>$\frac k{k-2}$</td></tr>
+<tr><td>$F_{a,b}$</td><td>$\frac{U/a}{V/b}$</td><td>$\frac b{b-2}$</td><td>—</td></tr>
+</table>
+<p>Memoryless: Exp and Geom only. Sum of n iid Exp(λ) is Gamma(n,λ). Pois(λ₁)+Pois(λ₂)=Pois(λ₁+λ₂). Bin(n,p) ≈ Pois(np) for large n, small p; ≈ N(np, npq) if $np,nq\ge10$ (use continuity correction ±0.5).</p>
+
+<h2>04 | Limits &amp; inequalities</h2>
+<p>Markov $P(X\ge a)\le EX/a$; Chebyshev $P(|X-\mu|\ge k\sigma)\le1/k^2$; Jensen $g(EX)\le Eg(X)$ for convex g; Cauchy–Schwarz $(EXY)^2\le EX^2EY^2$.</p>
+<p>WLLN: $\bar X_n\xrightarrow{p}\mu$. CLT: $\sqrt n(\bar X_n-\mu)/\sigma\xrightarrow{d}N(0,1)$. Slutsky: $X_n\xrightarrow{d}X$, $Y_n\xrightarrow{p}c$ ⇒ $X_nY_n\xrightarrow{d}cX$. CMT: continuous g preserves convergence.</p>
+<p>Delta method:</p>
+<div class="eq">$$\sqrt n\big(g(\bar X_n)-g(\mu)\big)\xrightarrow{d}N\big(0,\;g'(\mu)^2\sigma^2\big)$$</div>
+
+<h2>05 | Estimation</h2>
+<p><b>MoM</b>: set sample moments = population moments, solve. <b>MLE</b>: maximise $\ell(\theta)=\sum\log f(x_i;\theta)$; check boundary and second derivative. Invariance: MLE of $g(\theta)$ is $g(\hat\theta)$.</p>
+<p>Fisher info $I_1(\theta)=E[(\partial_\theta\log f)^2]=-E[\partial^2_\theta\log f]$; $I_n=nI_1$. $\hat\theta_{\text{MLE}}\approx N(\theta,1/I_n)$. CRLB: unbiased $\Rightarrow\operatorname{Var}\hat\theta\ge1/I_n(\theta)$.</p>
+<p>$\mathrm{MSE}=\operatorname{Var}+\mathrm{bias}^2$. Consistent if MSE→0. Sufficiency (factorisation): $f(x;\theta)=g(T(x);\theta)h(x)$. Rao–Blackwell: $E[\hat\theta\mid T]$ is never worse.</p>
+<table>
+<tr><th>Model</th><th>MLE</th><th>$I_1(\theta)$</th></tr>
+<tr><td>Bern(p)</td><td>$\bar x$</td><td>$1/(p(1-p))$</td></tr>
+<tr><td>Pois(λ)</td><td>$\bar x$</td><td>$1/\lambda$</td></tr>
+<tr><td>Exp(λ)</td><td>$1/\bar x$</td><td>$1/\lambda^2$</td></tr>
+<tr><td>N(μ,σ²)</td><td>$\bar x,\ \frac1n\sum(x_i-\bar x)^2$</td><td>$1/\sigma^2,\ 1/(2\sigma^4)$</td></tr>
+<tr><td>Unif(0,θ)</td><td>$x_{(n)}$ (not via calculus)</td><td>— (non-regular)</td></tr>
+</table>
+
+<h2>06 | Confidence intervals</h2>
+<table>
+<tr><th>Target</th><th>Interval</th></tr>
+<tr><td>μ, σ known</td><td>$\bar x\pm z_{\alpha/2}\sigma/\sqrt n$</td></tr>
+<tr><td>μ, σ unknown</td><td>$\bar x\pm t_{n-1,\alpha/2}\,s/\sqrt n$</td></tr>
+<tr><td>$\mu_1-\mu_2$ (Welch)</td><td>$\bar x_1-\bar x_2\pm t_\nu\sqrt{s_1^2/n_1+s_2^2/n_2}$</td></tr>
+<tr><td>p (Wald)</td><td>$\hat p\pm z\sqrt{\hat p(1-\hat p)/n}$</td></tr>
+<tr><td>σ²</td><td>$\big[\frac{(n-1)s^2}{\chi^2_{\alpha/2}},\frac{(n-1)s^2}{\chi^2_{1-\alpha/2}}\big]$</td></tr>
+<tr><td>MLE general</td><td>$\hat\theta\pm z/\sqrt{I_n(\hat\theta)}$</td></tr>
+</table>
+<p>Sample size for margin m: $n=(z\sigma/m)^2$; for a proportion use $p=0.5$ ⇒ $n=z^2/(4m^2)$. A 95% CI covers the true value in 95% of repeated samples; a <i>given</i> interval either does or does not.</p>
+
+<h2>07 | Hypothesis tests</h2>
+<p>Reject $H_0$ if p-value $\lt\alpha$. Type I = reject true $H_0$ (α); Type II = keep false $H_0$ (β); power = 1−β rises with n, effect size and α. "Fail to reject" ≠ "accept".</p>
+<table>
+<tr><th>Situation</th><th>Statistic</th><th>Null dist.</th></tr>
+<tr><td>one mean</td><td>$(\bar x-\mu_0)/(s/\sqrt n)$</td><td>$t_{n-1}$</td></tr>
+<tr><td>paired</td><td>$\bar d/(s_d/\sqrt n)$</td><td>$t_{n-1}$</td></tr>
+<tr><td>two means, pooled</td><td>$\frac{\bar x_1-\bar x_2}{s_p\sqrt{1/n_1+1/n_2}}$</td><td>$t_{n_1+n_2-2}$</td></tr>
+<tr><td>two variances</td><td>$s_1^2/s_2^2$</td><td>$F_{n_1-1,n_2-1}$</td></tr>
+<tr><td>proportion</td><td>$\frac{\hat p-p_0}{\sqrt{p_0q_0/n}}$</td><td>$N(0,1)$</td></tr>
+<tr><td>goodness of fit</td><td>$\sum(O-E)^2/E$</td><td>$\chi^2_{k-1-m}$</td></tr>
+<tr><td>independence</td><td>$\sum(O-E)^2/E$</td><td>$\chi^2_{(r-1)(c-1)}$</td></tr>
+<tr><td>k means</td><td>MSB/MSW</td><td>$F_{k-1,N-k}$</td></tr>
+<tr><td>LRT</td><td>$-2\log\Lambda$</td><td>$\chi^2_{\Delta k}$</td></tr>
+</table>
+<p>Neyman–Pearson: the likelihood-ratio test is most powerful for simple vs simple. Wald, score and LRT agree asymptotically. Multiple testing: Bonferroni uses $\alpha/m$; Benjamini–Hochberg rejects all $p_{(i)}$ up to the largest $i$ with $p_{(i)}\le i\alpha/m$ (controls FDR).</p>
+
+<h2>08 | Linear regression</h2>
+<div class="eq">$$\hat\beta=(X^\top X)^{-1}X^\top y,\quad \operatorname{Var}\hat\beta=\sigma^2(X^\top X)^{-1}$$</div>
+<p>$\hat\sigma^2=\mathrm{SSE}/(n-p-1)$; hat matrix $H=X(X^\top X)^{-1}X^\top$, $\hat y=Hy$, $e=(I-H)y$.</p>
+<p>Simple: $\hat\beta_1=S_{xy}/S_{xx}=r\,s_y/s_x$, $\hat\beta_0=\bar y-\hat\beta_1\bar x$. Gauss–Markov: OLS is BLUE under zero-mean, uncorrelated, equal-variance errors (normality not needed).</p>
+<p>$t_j=\hat\beta_j/\mathrm{SE}_j\sim t_{n-p-1}$. Overall F $=\frac{\mathrm{SSR}/p}{\mathrm{SSE}/(n-p-1)}$. Nested models: $F=\frac{(\mathrm{SSE}_0-\mathrm{SSE}_1)/q}{\mathrm{SSE}_1/(n-p-1)}$.</p>
+<p>$R^2=\mathrm{SSR}/\mathrm{SST}$ never decreases when adding predictors; adjusted $R^2=1-\frac{(1-R^2)(n-1)}{n-p-1}$. Prediction interval is wider than the CI for the mean response (adds $\sigma^2$).</p>
+<p>Diagnostics: residuals vs fitted (curvature, funnel = heteroscedasticity), normal QQ, scale–location, leverage $h_{ii}\gt2(p+1)/n$, Cook's $D\gt4/n$, VIF $\gt10$. Remedies: transform y (log, Box–Cox), WLS, robust SE, add terms.</p>
+<p>Interpretation: $\beta_j$ = change in $E y$ per unit $x_j$ <i>holding others fixed</i>. log y: $100\beta_j\%$ approx. Dummy coding: k levels → k−1 indicators.</p>
+<pre>fit &lt;- lm(y ~ x1 + x2 + x1:x2, data = d)
+summary(fit); anova(fit0, fit); confint(fit)
+predict(fit, newdata, interval = "prediction")
+par(mfrow = c(2, 2)); plot(fit)</pre>
+
+<h2>09 | GLMs</h2>
+<p>Logistic: $\log\frac{p}{1-p}=x^\top\beta$; $e^{\beta_j}$ = odds ratio for a 1-unit increase. Poisson: $\log\mu=x^\top\beta$, $e^{\beta_j}$ = rate ratio; check overdispersion (deviance/df ≫ 1 ⇒ quasi-Poisson or NegBin). Compare nested GLMs by deviance difference $\sim\chi^2_{\Delta k}$.</p>
+<p>Regularisation: ridge $\lambda\sum\beta_j^2$ shrinks; lasso $\lambda\sum|\beta_j|$ sets some to 0. Choose λ by cross-validation; standardise predictors first.</p>
+
+<h2>10 | Bayesian</h2>
+<table>
+<tr><th>Likelihood</th><th>Prior</th><th>Posterior</th></tr>
+<tr><td>Bin(n,p)</td><td>Beta(a,b)</td><td>Beta(a+x, b+n−x)</td></tr>
+<tr><td>Pois(λ), n obs</td><td>Gamma(α,β)</td><td>Gamma(α+Σx, β+n)</td></tr>
+<tr><td>N(μ, σ² known)</td><td>N(μ₀, τ²)</td><td>precision $1/\tau^2+n/\sigma^2$</td></tr>
+<tr><td>Exp(λ)</td><td>Gamma(α,β)</td><td>Gamma(α+n, β+Σx)</td></tr>
+</table>
+<p>Posterior mean is a precision-weighted average of prior mean and data. Credible interval: posterior probability statement about θ (unlike a CI). Squared loss → posterior mean; absolute loss → median.</p>
+
+<h2>11 | Nonparametric &amp; resampling</h2>
+<p>Sign test, Wilcoxon signed-rank (paired / one-sample), Mann–Whitney U (two-sample), Kruskal–Wallis (k groups), Spearman ρ (rank correlation), KS test $D=\sup|F_n-F_0|$. Permutation test: shuffle labels under $H_0$, p = share of statistics ≥ observed. Bootstrap SE: resample n with replacement B times, SD of $\hat\theta^*$; percentile CI = 2.5% / 97.5% quantiles.</p>
+
+<h2>12 | Time series basics</h2>
+<p>Weakly stationary: constant mean, $\operatorname{Cov}(X_t,X_{t+h})=\gamma(h)$. White noise WN(0,σ²): uncorrelated, not necessarily independent. Sample ACF bands $\pm1.96/\sqrt n$ under WN.</p>
+<p>Decomposition $X_t=m_t+s_t+Y_t$: remove trend by differencing $\nabla=1-B$ or regression; season by $\nabla_s=1-B^s$. Log first if variance grows with level.</p>
+<p><b>AR(1)</b> $X_t=\phi X_{t-1}+\epsilon_t$: stationary iff $|\phi|\lt1$, $\gamma(0)=\sigma^2/(1-\phi^2)$, $\rho(h)=\phi^{|h|}$. <b>MA(1)</b> $X_t=\epsilon_t+\theta\epsilon_{t-1}$: $\rho(1)=\theta/(1+\theta^2)$, $\rho(h)=0$ for $h\ge2$; invertible iff $|\theta|\lt1$.</p>
+<p><b>AR(2)</b>: stationary iff $\phi_1+\phi_2\lt1$, $\phi_2-\phi_1\lt1$, $|\phi_2|\lt1$. Yule–Walker: $\rho(1)=\phi_1/(1-\phi_2)$, $\rho(h)=\phi_1\rho(h-1)+\phi_2\rho(h-2)$. Complex roots ⇒ damped sine ACF.</p>
+<p><b>ARMA(p,q)</b> $\phi(B)X_t=\theta(B)\epsilon_t$: causal iff roots of $\phi(z)$ lie outside the unit circle; invertible iff roots of $\theta(z)$ do. Common roots cancel ⇒ over-parameterised.</p>
+<table>
+<tr><th></th><th>ACF</th><th>PACF</th></tr>
+<tr><td>AR(p)</td><td>tails off</td><td>cuts off after p</td></tr>
+<tr><td>MA(q)</td><td>cuts off after q</td><td>tails off</td></tr>
+<tr><td>ARMA</td><td>tails off</td><td>tails off</td></tr>
+<tr><td>random walk</td><td>very slow decay</td><td>≈1 at lag 1</td></tr>
+<tr><td>seasonal (s)</td><td>spikes at s, 2s</td><td>spikes at s</td></tr>
+</table>
+
+<div class="fig"><svg viewBox="0 0 200 40" role="img" aria-label="ACF and PACF of an AR(2) with complex roots"><text class="lab" x="2" y="7">AR(2) ACF: damped sine</text><text class="lab" x="104" y="7">PACF: cuts off after 2</text><line x1="2" y1="22" x2="96" y2="22" stroke="#111" stroke-width=".4"/><line x1="104" y1="22" x2="198" y2="22" stroke="#111" stroke-width=".4"/><g fill="#1659ac"><rect x="6" y="11" width="3" height="11"/><rect x="16" y="15" width="3" height="7"/><rect x="26" y="20" width="3" height="2"/><rect x="36" y="22" width="3" height="4"/><rect x="46" y="22" width="3" height="5"/><rect x="56" y="22" width="3" height="3"/><rect x="66" y="21" width="3" height="1"/><rect x="76" y="19.5" width="3" height="2.5"/><rect x="86" y="20" width="3" height="2"/><rect x="108" y="11" width="3" height="11"/><rect x="118" y="22" width="3" height="9"/><rect x="128" y="21.4" width="3" height=".6"/><rect x="138" y="22" width="3" height=".8"/><rect x="148" y="21.5" width="3" height=".5"/><rect x="158" y="22" width="3" height=".5"/></g><g stroke="#c81e1e" stroke-width=".4" stroke-dasharray="1.5 1.5"><line x1="2" y1="19" x2="96" y2="19"/><line x1="2" y1="25" x2="96" y2="25"/><line x1="104" y1="19" x2="198" y2="19"/><line x1="104" y1="25" x2="198" y2="25"/></g><text class="lab" x="2" y="37">bands ±1.96/√n (red)</text></svg></div>
+
+<h2>13 | ARIMA, forecasting, volatility</h2>
+<p>ARIMA(p,d,q): $\phi(B)(1-B)^dX_t=\theta(B)\epsilon_t$. SARIMA adds $\Phi(B^s)(1-B^s)^D$ and $\Theta(B^s)$. Over-differencing creates an MA unit root (ACF(1) ≈ −0.5).</p>
+<p>Unit root: ADF $H_0$ unit root (non-stationary); KPSS $H_0$ stationary. Use both. Random walk with drift: $X_t=\delta+X_{t-1}+\epsilon_t$, $\operatorname{Var}X_t=t\sigma^2$.</p>
+<p>Forecast: $\hat X_{n+h}=E[X_{n+h}\mid X_{1:n}]$. With $X_t=\sum\psi_j\epsilon_{t-j}$: $\mathrm{MSE}_h=\sigma^2\sum_{j\lt h}\psi_j^2$. AR(1): $\hat X_{n+h}=\mu+\phi^h(X_n-\mu)$, MSE $\to\gamma(0)$. Random walk: MSE $=h\sigma^2$, PI widens without bound.</p>
+<p>Fit/check: estimate by MLE; residual ACF + Ljung–Box $Q=n(n+2)\sum_{k\le h}\hat\rho_k^2/(n-k)\sim\chi^2_{h-p-q}$; compare by AIC $=-2\ell+2k$, BIC $=-2\ell+k\log n$.</p>
+<p>ARCH(1): $\sigma_t^2=\alpha_0+\alpha_1\epsilon_{t-1}^2$, unconditional var $\alpha_0/(1-\alpha_1)$. GARCH(1,1): $\sigma_t^2=\alpha_0+\alpha_1\epsilon_{t-1}^2+\beta_1\sigma_{t-1}^2$, var $\alpha_0/(1-\alpha_1-\beta_1)$, persistence $\alpha_1+\beta_1$. Test: ACF of $\epsilon_t^2$, McLeod–Li.</p>
+<p>Spectral: $f(\omega)=\sum_h\gamma(h)e^{-2\pi i\omega h}$; AR(1) $f=\sigma^2/|1-\phi e^{-2\pi i\omega}|^2$, low-frequency peak if $\phi\gt0$. Periodogram peak at $\omega$ ⇒ period $1/\omega$; raw periodogram is not consistent — smooth it.</p>
+<pre>fit &lt;- arima(x, order = c(2, 1, 1), seasonal = list(order = c(0, 1, 1), period = 12))
+tsdiag(fit); Box.test(resid(fit), lag = 20, type = "Ljung", fitdf = 3)
+predict(fit, n.ahead = 24); tseries::adf.test(x); acf(x); pacf(x)</pre>
+
+<h2>14 | Multivariate &amp; PCA</h2>
+<p>$X\sim N_p(\mu,\Sigma)$: any linear combination is normal; marginals and conditionals are normal; $\operatorname{Cov}=0$ ⟺ independent. Conditional: $\mu_{1\mid2}=\mu_1+\Sigma_{12}\Sigma_{22}^{-1}(x_2-\mu_2)$. Mahalanobis $(x-\mu)^\top\Sigma^{-1}(x-\mu)\sim\chi^2_p$.</p>
+<p>PCA: eigen-decompose $\Sigma=V\Lambda V^\top$; PC$_k=v_k^\top x$; variance explained $\lambda_k/\sum\lambda_j$. Standardise when units differ.</p>
+
+<h2>15 | Critical values</h2>
+<table>
+<tr><th>2-sided</th><th>z</th><th>$t_5$</th><th>$t_{10}$</th><th>$t_{20}$</th><th>$t_{30}$</th><th>$\chi^2_1$</th><th>$\chi^2_5$</th></tr>
+<tr><td>90%</td><td>1.645</td><td>2.015</td><td>1.812</td><td>1.725</td><td>1.697</td><td>2.706</td><td>9.236</td></tr>
+<tr><td>95%</td><td>1.960</td><td>2.571</td><td>2.228</td><td>2.086</td><td>2.042</td><td>3.841</td><td>11.07</td></tr>
+<tr><td>99%</td><td>2.576</td><td>4.032</td><td>3.169</td><td>2.845</td><td>2.750</td><td>6.635</td><td>15.09</td></tr>
+</table>
+
+<h2>16 | Common traps</h2>
+<ul>
+<li>SD describes data; SE $=s/\sqrt n$ describes an estimator.</li>
+<li>Correlation ≠ causation; Simpson's paradox when a confounder is ignored.</li>
+<li>Not significant ≠ no effect (low power); significant ≠ important (huge n).</li>
+<li>Stationary ≠ invertible; WN ≠ iid ≠ Gaussian.</li>
+<li>Back-transform log forecasts: exponentiate both PI ends.</li>
+<li>Bayes denominators must sum over <i>all</i> cases.</li>
+</ul>
+
+<h2>17 | ANOVA &amp; design</h2>
+<p>One-way: $\mathrm{SST}=\mathrm{SSB}+\mathrm{SSW}$, df $N-1=(k-1)+(N-k)$. Assumptions: independence, normal errors, equal variances (Levene / Bartlett). Post-hoc: Tukey HSD for all pairs; Bonferroni for a few planned contrasts.</p>
+<p>Two-way with interaction: $y_{ijk}=\mu+\alpha_i+\beta_j+(\alpha\beta)_{ij}+\epsilon_{ijk}$; test interaction first — if significant, main effects alone are misleading. Blocking removes nuisance variation; randomisation protects against confounding; replication estimates σ².</p>
+<table>
+<tr><th>Source</th><th>df</th><th>F</th></tr>
+<tr><td>A</td><td>$a-1$</td><td>MSA/MSE</td></tr>
+<tr><td>B</td><td>$b-1$</td><td>MSB/MSE</td></tr>
+<tr><td>A×B</td><td>$(a-1)(b-1)$</td><td>MSAB/MSE</td></tr>
+<tr><td>Error</td><td>$ab(r-1)$</td><td></td></tr>
+</table>
+
+<h2>18 | Classification &amp; prediction</h2>
+<p>Confusion matrix: precision $=\frac{TP}{TP+FP}$, recall (sensitivity) $=\frac{TP}{TP+FN}$, specificity $=\frac{TN}{TN+FP}$, $F_1=\frac{2PR}{P+R}$. ROC plots TPR vs FPR over thresholds; AUC = P(score of random positive > random negative).</p>
+<p>Bias–variance: $E(y-\hat f)^2=\sigma^2+\mathrm{bias}^2+\operatorname{Var}\hat f$. k-fold CV estimates test error; LOOCV for linear smoothers $=\frac1n\sum\big(\frac{e_i}{1-h_{ii}}\big)^2$. Never tune on the test set.</p>
+<p>Sampling: SRS SE of $\bar y$ includes the finite-population correction $\sqrt{1-n/N}$; stratified sampling with proportional allocation never has larger variance than SRS; cluster sampling usually larger (design effect $1+(m-1)\rho$).</p>
+
+<h2>19 | Algebra &amp; calculus you forget</h2>
+<p>$\sum_{k\ge0}r^k=\frac1{1-r}$, $\sum_{k\ge1}kr^{k-1}=\frac1{(1-r)^2}$ ($|r|\lt1$); $\sum_{k=1}^n k=\frac{n(n+1)}2$, $\sum k^2=\frac{n(n+1)(2n+1)}6$; $e^x=\sum x^k/k!$; $(1+x/n)^n\to e^x$.</p>
+<p>$\Gamma(n)=(n-1)!$, $\Gamma(\tfrac12)=\sqrt\pi$, $\int_0^\infty x^{a-1}e^{-bx}dx=\Gamma(a)/b^a$. Matrix: $(AB)^{-1}=B^{-1}A^{-1}$, $\partial(a^\top x)/\partial x=a$, $\partial(x^\top Ax)/\partial x=2Ax$ (A symmetric), $\operatorname{tr}(AB)=\operatorname{tr}(BA)$, $\det=\prod\lambda_i$.</p>
+<p>2×2 inverse: $\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}^{-1}=\frac1{ad-bc}\begin{pmatrix}d&amp;-b\\-c&amp;a\end{pmatrix}$.</p>
+
+<h2>Worked problems</h2>
+<div class="pyq"><p class="pyqtitle">P1 | AR(1) moments</p><p>$\phi=0.6,\sigma^2=1$ ⇒ $\gamma(0)=1/0.64=1.5625$, $\rho(2)=0.36$.</p></div>
+<div class="pyq"><p class="pyqtitle">P2 | PACF at lag 2</p><p>$\rho(1)=0.4,\rho(2)=0$ ⇒ $\pi(2)=\frac{0-0.16}{1-0.16}=-0.1905$.</p></div>
+<div class="pyq"><p class="pyqtitle">P3 | t interval</p><p>$n=25,\bar x=10.2,s=2$ ⇒ $10.2\pm2.064\cdot0.4=(9.37,11.03)$.</p></div>
+<div class="pyq"><p class="pyqtitle">P4 | Poisson MLE</p><p>$x=(2,4,3,5,1)$ ⇒ $\hat\lambda=3$, SE $=\sqrt{3/5}=0.775$.</p></div>
+<div class="pyq"><p class="pyqtitle">P5 | Diagnostic test</p><p>Prev 1%, sens 0.95, FPR 0.05 ⇒ $P(D\mid+)=\frac{0.0095}{0.0095+0.0495}=0.161$.</p></div>
+<div class="pyq"><p class="pyqtitle">P6 | 2-step AR(1) forecast</p><p>$\mu=10,\phi=0.5,\sigma^2=4,X_n=14$ ⇒ $\hat X_{n+2}=11$, MSE $=5$, PI $11\pm4.38$.</p></div>
+<div class="pyq"><p class="pyqtitle">P7 | Regression t test</p><p>$n=30,p=2,\hat\beta_1=1.8,\mathrm{SE}=0.6$ ⇒ $t=3>2.052$; CI $(0.57,3.03)$.</p></div>
+<div class="pyq"><p class="pyqtitle">P8 | Beta–Binomial</p><p>Beta(2,2) prior, 7/10 ⇒ Beta(9,5), mean $0.643$.</p></div>
+<div class="pyq"><p class="pyqtitle">P9 | MA(1) from ρ(1)</p><p>$\rho(1)=0.4$ ⇒ $0.4\theta^2-\theta+0.4=0$ ⇒ $\theta\in\{2,0.5\}$; invertible $\theta=0.5$.</p></div>
+<div class="pyq"><p class="pyqtitle">P10 | GARCH(1,1)</p><p>$\alpha_0=0.1,\alpha_1=0.1,\beta_1=0.8$ ⇒ var $=0.1/0.1=1$, persistence 0.9, half-life $\log0.5/\log0.9=6.6$.</p></div>
+<div class="pyq"><p class="pyqtitle">P11 | Two proportions</p><p>45/100 vs 30/100 ⇒ $\hat p=0.375$, SE $=0.0685$, $z=2.19$ ⇒ reject at 5%.</p></div>
+<div class="pyq"><p class="pyqtitle">P12 | Delta method</p><p>$\hat p=0.2,n=100$, SE of $\log\frac{\hat p}{1-\hat p}$ $=1/\sqrt{np(1-p)}=0.25$.</p></div>
+
+<div class="pyq"><p class="pyqtitle">P13 | Over-differencing</p><p>Differencing WN gives MA(1) with $\theta=-1$: $\rho(1)=-1/2$, non-invertible ⇒ do not difference again.</p></div>
+<div class="pyq"><p class="pyqtitle">P14 | Exponential MLE &amp; CI</p><p>$n=40,\bar x=2.5$ ⇒ $\hat\lambda=0.4$, SE $=\hat\lambda/\sqrt n=0.063$, 95% CI $(0.276,0.524)$.</p></div>
+<div class="pyq"><p class="pyqtitle">P15 | χ² independence</p><p>2×3 table ⇒ df $=2$; $X^2=7.1>5.99$ ⇒ reject independence at 5%.</p></div>
+<div class="pyq"><p class="pyqtitle">P16 | Sample size</p><p>Margin 0.03 at 95% for a proportion ⇒ $n=1.96^2/(4\cdot0.0009)=1068$.</p></div>
+
+<div class="pyq"><p class="pyqtitle">P17 | Total variance</p><p>$N\sim$ Pois(4) customers, each spends $Y_i$ with mean 10, var 9 ⇒ $E S=40$, $\operatorname{Var}S=4\cdot9+4\cdot100=436$.</p></div>
+<div class="pyq"><p class="pyqtitle">P18 | Ljung–Box df</p><p>ARMA(1,1) residuals, lag 20 ⇒ df $=20-2=18$; $Q=31.2>28.87$ ⇒ residuals not WN, refit.</p></div>
+<div class="pyq"><p class="pyqtitle">P19 | Logistic odds ratio</p><p>$\hat\beta=0.47$, SE 0.15 ⇒ OR $=e^{0.47}=1.60$, 95% CI $e^{0.47\pm0.294}=(1.19,2.15)$.</p></div>
+
+
+</div>
+</body>
+</html>

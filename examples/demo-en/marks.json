@@ -1,0 +1,212 @@
+{
+"v": 3,
+"runs": [
+{
+"k": "gone",
+"a": "9ppay1.1gfflot",
+"b": "6ge9v3.1mtj18u",
+"n": 5,
+"h": "nefbuh",
+"s": "04 | Limits & inequaliti",
+"t": "; Cauchy–Schwarz $(EXY)^2\\le EX^2EY^2$"
+},
+{
+"k": "del",
+"a": "16648rq.2doskj",
+"b": "o77clb.4f6xry",
+"n": 12,
+"h": "s8v9s2",
+"s": "01 | Probability rules",
+"t": "Inclusion–exclusion for 3 sets adds back the triple intersection."
+},
+{
+"k": "del",
+"a": "1bf6gx1.8nhcdc",
+"b": "1gr1xdl.1jfaugg",
+"n": 17,
+"h": "3ryhd4",
+"s": "07 | Hypothesis tests",
+"t": "Neyman–Pearson: the likelihood-ratio test is most powerful for simple vs simple."
+},
+{
+"k": "del",
+"a": "qin72h.fqt69",
+"b": "1n84bqg.138cer3",
+"n": 11,
+"h": "10izpem",
+"s": "10 | Bayesian",
+"t": "Squared loss → posterior mean; absolute loss → median."
+},
+{
+"k": "bd",
+"a": "ypaxn5.mu67ss",
+"b": "ypaxn5.mu67ss",
+"n": 1,
+"h": "yjp1jh",
+"s": "08 | Linear regression",
+"t": "BLUE"
+},
+{
+"k": "bd",
+"a": "3906aq.911iy",
+"b": "lgsy0u.1fx21za",
+"n": 3,
+"h": "ogt9jj",
+"s": "08 | Linear regression",
+"t": "holding others fixed"
+},
+{
+"k": "col",
+"a": "1abldtw.cxpyjo",
+"b": "1abldtw.cxpyjo",
+"n": 1,
+"h": "4frzut",
+"s": "01 | Probability rules",
+"t": "never",
+"v": "#c81e1e"
+},
+{
+"k": "col",
+"a": "dmraat.qv746j",
+"b": "4618ij.56j7b1",
+"n": 7,
+"h": "uh0url",
+"s": "02 | Random variables & ",
+"t": "Tower: $EX=E[E(X\\mid Y)]$. Total variance:",
+"v": "#1659ac"
+},
+{
+"k": "col",
+"a": "1x8b8ua.1syvtbn",
+"b": "6b1onu.13ng8v0",
+"n": 2,
+"h": "5r5xvf",
+"s": "02 | Random variables & ",
+"t": "Transform:",
+"v": "#7e22ce"
+},
+{
+"k": "col",
+"a": "1vrenjr.ypdsat",
+"b": "wm2obo.o91v76",
+"n": 2,
+"h": "txainr",
+"s": "08 | Linear regression",
+"t": "Diagnostics:",
+"v": "#a84e08"
+},
+{
+"k": "col",
+"a": "1x24qk4.aa30z7",
+"b": "mmdchk.rfn5k7",
+"n": 4,
+"h": "77x3dn",
+"s": "16 | Common traps",
+"t": "16 | Common traps",
+"v": "#c81e1e"
+},
+{
+"k": "col",
+"a": "19crkka.xn44m4",
+"b": "n1s1v4.d6htr9",
+"n": 7,
+"h": "9wj3h6",
+"s": "Worked problems",
+"t": "P1 | AR(1) moments",
+"v": "#15803d"
+},
+{
+"k": "col",
+"a": "1qn93d3.l8rr6b",
+"b": "1sy8qo5.uooebp",
+"n": 6,
+"h": "1rojh4",
+"s": "Worked problems",
+"t": "P2 | PACF at lag 2",
+"v": "#15803d"
+},
+{
+"k": "col",
+"a": "i77hv6.14sqq6p",
+"b": "194qerv.1e5zacl",
+"n": 4,
+"h": "15m6ot",
+"s": "Worked problems",
+"t": "P3 | t interval",
+"v": "#15803d"
+},
+{
+"k": "col",
+"a": "11pp9un.1yu09jn",
+"b": "1qcz3zg.iwjhyc",
+"n": 4,
+"h": "781fji",
+"s": "Worked problems",
+"t": "P4 | Poisson MLE",
+"v": "#15803d"
+},
+{
+"k": "hl",
+"a": "xxtew0.iesywh",
+"b": "17iqs6k.rrv77n",
+"n": 10,
+"h": "gvekyb",
+"s": "01 | Probability rules",
+"t": "Mutually exclusive events with positive probability are neverindependent.",
+"v": "#fff3a3"
+},
+{
+"k": "hl",
+"a": "1xh0zsy.1unrlzh",
+"b": "12nh6gy.1dd777t",
+"n": 8,
+"h": "x260ho",
+"s": "01 | Probability rules",
+"t": "Total probability: $P(B)=\\sum_k P(B\\mid A_k)P(A_k)$over a partition.",
+"v": "#c8f2c2"
+},
+{
+"k": "hl",
+"a": "dylkyh.1er9o63",
+"b": "1y2z8vy.whnpx3",
+"n": 7,
+"h": "89vns7",
+"s": "03 | Distributions",
+"t": "Memoryless: Exp and Geom only.",
+"v": "#ffd3e6"
+},
+{
+"k": "hl",
+"a": "ze77qr.ilhbh0",
+"b": "13fydl.bbvaq9",
+"n": 18,
+"h": "1ll8zwb",
+"s": "03 | Distributions",
+"t": "Bin(n,p) ≈ Pois(np) for large n, small p;",
+"v": "#cfe6ff"
+},
+{
+"k": "hl",
+"a": "3equmt.16wfz5c",
+"b": "tsjr0u.18r0j5z",
+"n": 10,
+"h": "bkhlyf",
+"s": "07 | Hypothesis tests",
+"t": "\"Fail to reject\" ≠ \"accept\".",
+"v": "#ffdcb0"
+},
+{
+"k": "hl",
+"a": "1wea5w6.or90fc",
+"b": "1qvfi8s.1wggb40",
+"n": 10,
+"h": "jzludi",
+"s": "16 | Common traps",
+"t": "Stationary ≠ invertible; WN ≠ iid ≠ Gaussian.",
+"v": "#e3d7ff"
+}
+],
+"lost": [],
+"units": 2506,
+"updatedAt": "2026-12-19T00:00:00.000Z"
+}

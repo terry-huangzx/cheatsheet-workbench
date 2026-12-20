@@ -1,0 +1,270 @@
+{
+"v": 3,
+"runs": [
+{
+"k": "gone",
+"a": "lpr4yz.5xm41j",
+"b": "tece8.1r5do7e",
+"n": 5,
+"h": "1l2eaig",
+"s": "03 | 常用分布 Distributions",
+"t": "峰度 9/5"
+},
+{
+"k": "del",
+"a": "opveqr.1gddttm",
+"b": "51uhqd.zqftt6",
+"n": 14,
+"h": "7xr4ku",
+"s": "01 | 检验 Hypothesis tests",
+"t": "样本量 ↑ ⇒ power ↑；α ↑ ⇒ β ↓。"
+},
+{
+"k": "del",
+"a": "1mqhyy2.10xavzj",
+"b": "rqausw.19z8c0x",
+"n": 12,
+"h": "1dy1lgh",
+"s": "不等式与极限 Inequalities & li",
+"t": "；$n\\ge 30$是经验法则，不是定理"
+},
+{
+"k": "del",
+"a": "1bsjvqz.o2c2as",
+"b": "8gh54h.1nnmhi0",
+"n": 9,
+"h": "9l7ub1",
+"s": "05 | 回归 Regression",
+"t": "加变量 $R^2$只升不降，"
+},
+{
+"k": "del",
+"a": "117jl4f.1odupyz",
+"b": "196t31r.qhklud",
+"n": 15,
+"h": "1r8444x",
+"s": "AR(1) Xt​=ϕXt−1​+ϵt​",
+"t": "；$\\phi\\to 1$时接近随机游走，ACF 衰减很慢"
+},
+{
+"k": "bd",
+"a": "imysu3.14c6ofb",
+"b": "h38mm7.gd0m9d",
+"n": 3,
+"h": "1cbx5hd",
+"s": "01 | 检验 Hypothesis tests",
+"t": "fail to reject"
+},
+{
+"k": "bd",
+"a": "1c00aql.1rgv8sn",
+"b": "1k0r20u.1h2ek95",
+"n": 5,
+"h": "5w14v8",
+"s": "01 | 检验 Hypothesis tests",
+"t": "power = 1 − β"
+},
+{
+"k": "bd",
+"a": "bj1els.14ax8ws",
+"b": "1x4jq3t.r38nrj",
+"n": 4,
+"h": "1enx5mq",
+"s": "03 | 常用分布 Distributions",
+"t": "无记忆性"
+},
+{
+"k": "col",
+"a": "1jwjtr6.543m5l",
+"b": "rxc92w.22g35z",
+"n": 3,
+"h": "3kpve1",
+"s": "01 | 检验 Hypothesis tests",
+"t": "不等于",
+"v": "#c81e1e"
+},
+{
+"k": "col",
+"a": "1b127ws.s9guoj",
+"b": "1bkujiz.3lukg9",
+"n": 6,
+"h": "13ziomz",
+"s": "01 | 检验 Hypothesis tests",
+"t": "Bonferroni 每个用 $\\alpha/m$；",
+"v": "#1659ac"
+},
+{
+"k": "col",
+"a": "1rem7az.vbx1pu",
+"b": "1tiwq2i.1tbhw5",
+"n": 10,
+"h": "1qyxfxd",
+"s": "条件期望 Conditioning",
+"t": "全期望：$E X=E[E(X\\mid Y)]$；全方差：",
+"v": "#1659ac"
+},
+{
+"k": "col",
+"a": "13qz3f.egd83a",
+"b": "1kzz1ia.4v70yy",
+"n": 15,
+"h": "aniz3q",
+"s": "条件期望 Conditioning",
+"t": "易错：Bayes 分母要对所有情形求和，",
+"v": "#c81e1e"
+},
+{
+"k": "col",
+"a": "j04sql.a6gdhf",
+"b": "1o6isv3.17viuc9",
+"n": 19,
+"h": "13b3msb",
+"s": "MLE 三步",
+"t": "① 写 log-likelihood $\\ell(\\theta)=\\sum\\log f(x_i;\\theta)$；② 求导令 $\\ell'(\\theta)=0$；③ 检查二阶导",
+"v": "#7e22ce"
+},
+{
+"k": "col",
+"a": "17rgjly.1jw0qn6",
+"b": "n2xkt6.1srzlun",
+"n": 5,
+"h": "9nuuwf",
+"s": "05 | 回归 Regression",
+"t": "诊断四图：",
+"v": "#a84e08"
+},
+{
+"k": "col",
+"a": "19o74cp.1th1kpo",
+"b": "p6yxth.1gk9xj4",
+"n": 4,
+"h": "1eqmxkj",
+"s": "09 | 查表值与易错汇总",
+"t": "易错汇总",
+"v": "#c81e1e"
+},
+{
+"k": "col",
+"a": "1wdd16u.1td01n5",
+"b": "1jzisn.1xtm3gj",
+"n": 14,
+"h": "1jm0i0h",
+"s": "练习题 · 精简答案",
+"t": "Q1 | AR(1) 求方差和 ρ(2)",
+"v": "#15803d"
+},
+{
+"k": "col",
+"a": "1lpibqc.1ngoucg",
+"b": "2z9cxz.rmhay0",
+"n": 6,
+"h": "oz3bwv",
+"s": "练习题 · 精简答案",
+"t": "Q2 | PACF 第二项",
+"v": "#15803d"
+},
+{
+"k": "col",
+"a": "1x8615i.bvvbou",
+"b": "1f6ttdb.1ma5tt",
+"n": 5,
+"h": "1ezonno",
+"s": "练习题 · 精简答案",
+"t": "Q3 | 95% CI",
+"v": "#15803d"
+},
+{
+"k": "col",
+"a": "vhty6c.avdx3",
+"b": "eu57z5.1wd58u9",
+"n": 10,
+"h": "1ndmpv9",
+"s": "练习题 · 精简答案",
+"t": "Q6 | AR(1) 两步预测",
+"v": "#15803d"
+},
+{
+"k": "hl",
+"a": "37oa9e.fmgcof",
+"b": "f13vlb.v17f1b",
+"n": 6,
+"h": "1b8auvo",
+"s": "01 | 检验 Hypothesis tests",
+"t": "p-value $\\lt\\alpha$⇒ reject",
+"v": "#fff3a3"
+},
+{
+"k": "hl",
+"a": "6t58hh.jiowih",
+"b": "kv443r.1uti7u8",
+"n": 15,
+"h": "yn3pol",
+"s": "01 | 检验 Hypothesis tests",
+"t": "第一类错误 = 错拒真 $H_0$（概率 α）",
+"v": "#ffd3e6"
+},
+{
+"k": "hl",
+"a": "1ot5vv8.ybprq2",
+"b": "8ip5a4.o7qwaf",
+"n": 9,
+"h": "be2gt5",
+"s": "01 | 检验 Hypothesis tests",
+"t": "方向要在看数据之前",
+"v": "#fff3a3"
+},
+{
+"k": "hl",
+"a": "1pj4he6.1aklw9u",
+"b": "1cnl3qg.1spvjt4",
+"n": 3,
+"h": "i5va5m",
+"s": "不等式与极限 Inequalities & li",
+"t": "CLT：$\\sqrt n(\\bar X-\\mu)/\\sigma\\to N(0,1)$",
+"v": "#c8f2c2"
+},
+{
+"k": "hl",
+"a": "hdxeqj.148jfzp",
+"b": "1w9qvzg.1rckqgp",
+"n": 9,
+"h": "vua658",
+"s": "置信区间 CI",
+"t": "95% 是方法的覆盖率",
+"v": "#ffdcb0"
+},
+{
+"k": "hl",
+"a": "11qq4u0.1wonwhz",
+"b": "1iehwkn.14patly",
+"n": 5,
+"h": "1s3xvey",
+"s": "AR(1) Xt​=ϕXt−1​+ϵt​",
+"t": "平稳 ⟺ $|\\phi|\\lt 1$；",
+"v": "#cfe6ff"
+},
+{
+"k": "hl",
+"a": "1x78i1b.1allj5z",
+"b": "187rbru.12udj3l",
+"n": 5,
+"h": "v02sl1",
+"s": "MA(1) Xt​=ϵt​+θϵt−1​",
+"t": "可逆 ⟺ $|\\theta|\\lt 1$。",
+"v": "#e3d7ff"
+},
+{
+"k": "hl",
+"a": "82wh4b.tsmnzz",
+"b": "82wh4b.tsmnzz",
+"n": 1,
+"h": "isqdhw",
+"s": "08 | 非参数与模型选择 Nonparamet",
+"t": "$\\mathrm{AIC}=-2\\ell+2k$",
+"v": "#c8f2c2"
+}
+],
+"lost": [],
+"units": 2366,
+"updatedAt": "2026-12-19T00:00:00.000Z"
+}

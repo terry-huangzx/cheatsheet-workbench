@@ -1,0 +1,104 @@
+<div class="wb-bar" role="toolbar" aria-label="工作台" data-en-aria="Workbench">
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="wi-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="wi-strike" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M16.5 6.5C15.4 5.2 13.9 4.5 12 4.5c-2.6 0-4.3 1.4-4.3 3.2 0 1.3.8 2.2 2.3 2.8"/><path d="M7.5 17c1 1.6 2.6 2.5 4.6 2.5 2.6 0 4.3-1.4 4.3-3.3 0-.9-.3-1.6-1-2.2"/></symbol>
+  <symbol id="wi-restore" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
+  <symbol id="wi-grow" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="m20 4-6.5 6.5"/><path d="m4 20 6.5-6.5"/></symbol>
+  <symbol id="wi-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 6.5-6.5"/><path d="M3.5 20.5 10 14"/></symbol>
+  <symbol id="wi-text" viewBox="0 0 24 24"><path d="m6 16 6-13 6 13"/><path d="M8.3 11h7.4"/></symbol>
+  <symbol id="wi-marker" viewBox="0 0 24 24"><path d="m14.5 3.5 5 5L10 18H5v-5z"/><path d="m12 6 5 5"/></symbol>
+  <symbol id="wi-bold" viewBox="0 0 24 24"><path d="M7 4h6.5a4 4 0 0 1 0 8H7z"/><path d="M7 12h7.5a4 4 0 0 1 0 8H7z"/></symbol>
+  <symbol id="wi-clearfmt" viewBox="0 0 24 24"><path d="M5 6V4.5h12V6"/><path d="M11 4.5 8 19"/><path d="m14.5 14.5 5 5"/><path d="m19.5 14.5-5 5"/></symbol>
+  <symbol id="wi-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="wi-new" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7"/><path d="M8.5 12h7"/></symbol>
+  <symbol id="wi-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="wi-export" viewBox="0 0 24 24"><path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="wi-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></symbol>
+  <symbol id="wi-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.4v.6"/><path d="M12 16.8v.1"/></symbol>
+  <symbol id="wi-down" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="wi-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15"/><path d="M9.5 6.5V4.5h5v2"/><path d="M6.5 6.5 7.5 20h9l1-13.5"/></symbol>
+  <symbol id="wi-x" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></symbol>
+  <symbol id="wi-warn" viewBox="0 0 24 24"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5"/><path d="M12 17.3v.1"/></symbol>
+ </defs></svg>
+
+ <div class="grp">
+  <span class="meter" id="wb-meter" title="按纸张和栏数实时估算" data-en-title="Live estimate from paper size and column count"><span class="mtrack"><span class="mfill" id="wb-fill"></span></span><span id="wb-pages" data-en="Measuring…">计算中…</span></span>
+  <span class="nsel"><span data-en="Selected">已选</span><b id="wb-nsel">0</b></span>
+ </div>
+ <span class="div"></span>
+ <div class="grp">
+  <button type="button" class="ib" id="wb-undo" data-tip="撤销 ⌘Z" data-en-tip="Undo ⌘Z" aria-label="撤销 ⌘Z" data-en-aria="Undo ⌘Z"><svg><use href="#wi-undo"/></svg></button>
+ </div>
+ <span class="div"></span>
+ <div class="grp">
+  <button type="button" class="tb" id="wb-del" data-needsel title="划掉选中的内容 (Delete)" data-en-title="Strike out the selection (Delete)"><svg><use href="#wi-strike"/></svg><span class="t" data-en="Strike">划掉</span></button>
+  <button type="button" class="tb" id="wb-undel" data-needsel title="恢复选中的划线" data-en-title="Un-strike the selection"><svg><use href="#wi-restore"/></svg><span class="t" data-en="Restore">恢复</span></button>
+  <button type="button" class="ib" id="wb-grow" data-needsel data-tip="扩大选区" data-en-tip="Grow selection" aria-label="扩大选区" data-en-aria="Grow selection"><svg><use href="#wi-grow"/></svg></button>
+  <button type="button" class="ib" id="wb-shrink" data-needsel data-tip="缩小选区" data-en-tip="Shrink selection" aria-label="缩小选区" data-en-aria="Shrink selection"><svg><use href="#wi-shrink"/></svg></button>
+ </div>
+ <span class="div"></span>
+ <div class="grp">
+  <span class="split pop-host">
+   <button type="button" class="ib" id="wb-col" data-needsel data-tip="字色" data-en-tip="Text colour" aria-label="字色" data-en-aria="Text colour"><svg><use href="#wi-text"/></svg><i class="cbar" id="wb-colbar" style="background:#c81e1e"></i></button><button type="button" class="dd" data-pop="wb-pop-col" aria-haspopup="true" data-tip="选字色" data-en-tip="Pick colour" aria-label="选字色" data-en-aria="Pick colour"><svg><use href="#wi-down"/></svg></button>
+   <div class="pop" id="wb-pop-col" hidden>
+    <div class="ptitle" data-en="Text colour">字色</div>
+    <div class="sws">
+     <button type="button" class="sw" data-c="#c81e1e" style="--c:#c81e1e" title="红" data-en-title="Red"></button>
+     <button type="button" class="sw" data-c="#1659ac" style="--c:#1659ac" title="蓝" data-en-title="Blue"></button>
+     <button type="button" class="sw" data-c="#a84e08" style="--c:#a84e08" title="橙" data-en-title="Orange"></button>
+     <button type="button" class="sw" data-c="#15803d" style="--c:#15803d" title="绿" data-en-title="Green"></button>
+     <button type="button" class="sw" data-c="#7e22ce" style="--c:#7e22ce" title="紫" data-en-title="Purple"></button>
+     <button type="button" class="sw" data-c="#111111" style="--c:#111111" title="黑" data-en-title="Black"></button>
+    </div>
+    <div class="prow"><button type="button" class="sw none" data-c="" title="恢复默认字色" data-en-title="Default colour"></button><span data-en="Default">默认</span><label class="custom"><input type="color" id="wb-pick" value="#000000" aria-label="自定义字色" data-en-aria="Custom text colour"><span data-en="Custom…">自定义…</span></label></div>
+   </div>
+  </span>
+  <span class="split pop-host">
+   <button type="button" class="ib" id="wb-hl" data-needsel data-tip="高亮" data-en-tip="Highlight" aria-label="高亮" data-en-aria="Highlight"><svg><use href="#wi-marker"/></svg><i class="cbar" id="wb-hlbar" style="background:#fff3a3"></i></button><button type="button" class="dd" data-pop="wb-pop-hl" aria-haspopup="true" data-tip="选高亮色" data-en-tip="Pick highlight" aria-label="选高亮色" data-en-aria="Pick highlight"><svg><use href="#wi-down"/></svg></button>
+   <div class="pop" id="wb-pop-hl" hidden>
+    <div class="ptitle" data-en="Highlight">高亮</div>
+    <div class="sws">
+     <button type="button" class="hs" data-h="#fff3a3" style="--c:#fff3a3" title="黄" data-en-title="Yellow"></button>
+     <button type="button" class="hs" data-h="#c8f2c2" style="--c:#c8f2c2" title="绿" data-en-title="Green"></button>
+     <button type="button" class="hs" data-h="#cfe6ff" style="--c:#cfe6ff" title="蓝" data-en-title="Blue"></button>
+     <button type="button" class="hs" data-h="#ffd3e6" style="--c:#ffd3e6" title="粉" data-en-title="Pink"></button>
+     <button type="button" class="hs" data-h="#ffdcb0" style="--c:#ffdcb0" title="橙" data-en-title="Orange"></button>
+     <button type="button" class="hs" data-h="#e3d7ff" style="--c:#e3d7ff" title="紫" data-en-title="Purple"></button>
+    </div>
+    <div class="prow"><button type="button" class="hs none" data-h="" title="去掉高亮" data-en-title="No highlight"></button><span data-en="None">无</span><label class="custom"><input type="color" id="wb-hpick" value="#fff3a3" aria-label="自定义高亮色" data-en-aria="Custom highlight colour"><span data-en="Custom…">自定义…</span></label></div>
+   </div>
+  </span>
+  <button type="button" class="ib" id="wb-bd" data-needsel data-tip="加粗 ⌘B" data-en-tip="Bold ⌘B" aria-label="加粗 ⌘B" data-en-aria="Bold ⌘B"><svg><use href="#wi-bold"/></svg></button>
+  <button type="button" class="ib" id="wb-plain" data-needsel data-tip="清除格式" data-en-tip="Clear format" aria-label="清除格式" data-en-aria="Clear format"><svg><use href="#wi-clearfmt"/></svg></button>
+ </div>
+ <span class="div"></span>
+ <div class="grp">
+  <button type="button" class="ib" id="wb-hide" aria-pressed="false" data-tip="预览删后" data-en-tip="Preview cuts" aria-label="预览删后" data-en-aria="Preview cuts"><svg><use href="#wi-eye"/></svg></button>
+  <button type="button" class="ib" id="wb-new" aria-pressed="false" data-tip="标出新增" data-en-tip="Show new" aria-label="标出新增" data-en-aria="Show new"><svg><use href="#wi-new"/></svg></button>
+  <span class="zoom"><button type="button" class="zb" id="wb-zo" data-tip="缩小" data-en-tip="Zoom out" aria-label="缩小" data-en-aria="Zoom out">−</button><span id="wb-zl">125%</span><button type="button" class="zb" id="wb-zi" data-tip="放大" data-en-tip="Zoom in" aria-label="放大" data-en-aria="Zoom in">+</button></span>
+ </div>
+
+ <div class="grp right">
+  <button type="button" class="warn" id="wb-lost" hidden title="源文件改过后对不上的标记，点开看清单" data-en-title="Marks that no longer match the edited source; click for the list"><svg><use href="#wi-warn"/></svg><span id="wb-nlost">0</span> <span data-en="not found">处对不上</span></button>
+  <span class="status" id="wb-save" aria-live="polite" data-en="Connecting…">连接中…</span>
+  <button type="button" class="tb" id="wb-copy" title="把所有修改复制成清单，发给 Claude" data-en-title="Copy every change as a list to send to Claude"><svg><use href="#wi-copy"/></svg><span class="t" data-en="Copy list">复制清单</span></button>
+  <button type="button" class="tb primary" id="wb-export" title="导出删掉划线、保留颜色的干净 HTML" data-en-title="Download clean HTML: struck text removed, colours kept"><svg><use href="#wi-export"/></svg><span class="t" data-en="Export">导出干净版</span></button>
+  <span class="pop-host">
+   <button type="button" class="ib" data-pop="wb-pop-help" aria-haspopup="true" data-tip="说明" data-en-tip="Help" aria-label="说明" data-en-aria="Help"><svg><use href="#wi-help"/></svg></button>
+   <div class="pop pop-r wide" id="wb-pop-help" hidden>
+    <p class="wb-help" data-en-html="&lt;b&gt;Click&lt;/b&gt; selects one word, one CJK character, one punctuation mark or one whole formula. &lt;b&gt;Drag&lt;/b&gt; to select a run; &lt;kbd&gt;Shift&lt;/kbd&gt;+click extends from the last click; &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+click adds or removes one unit; &lt;b&gt;double-click&lt;/b&gt; or &lt;kbd&gt;Alt&lt;/kbd&gt;+click grows the selection (clause → paragraph → row/problem → table); &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; nudges it.&lt;br&gt;&lt;kbd&gt;Delete&lt;/kbd&gt; strikes · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;B&lt;/kbd&gt; bold · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; undo · &lt;kbd&gt;Esc&lt;/kbd&gt; deselect. Changes save automatically."><b>点</b>选一个字 / 一个英文词 / 一个标点 / 一整个公式。<b>拖动</b>连选；<kbd>Shift</kbd>+点 从上次的位置连到这里；<kbd>Cmd/Ctrl</kbd>+点 追加或去掉一个；<b>双击</b>或 <kbd>Alt</kbd>+点 扩大选区（短语 → 整段 → 整行/整题 → 整表）；<kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 逐个伸缩。<br><kbd>Delete</kbd> 划掉 · <kbd>Cmd/Ctrl</kbd>+<kbd>B</kbd> 加粗 · <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> 撤销 · <kbd>Esc</kbd> 取消选择。修改自动保存。</p>
+   </div>
+  </span>
+  <span class="pop-host">
+   <button type="button" class="ib" data-pop="wb-pop-more" aria-haspopup="true" data-tip="更多" data-en-tip="More" aria-label="更多" data-en-aria="More"><svg><use href="#wi-more"/></svg></button>
+   <div class="pop pop-r menu" id="wb-pop-more" hidden>
+    <div class="counts"><b id="wb-ndel">0</b> · <span data-en="formatted">格式</span> <b id="wb-ncol">0</b></div>
+    <button type="button" class="mi" id="wb-clear"><svg><use href="#wi-x"/></svg><span class="t" data-en="Deselect (Esc)">取消选择（Esc）</span></button>
+    <hr>
+    <button type="button" class="mi danger" id="wb-purge"><svg><use href="#wi-trash"/></svg><span><span class="t" data-en="Delete all struck text">一键删除划线</span><small data-en="Removes it from the page; undo still works">真正删掉并重排，可撤销</small></span></button>
+    <button type="button" class="mi danger" id="wb-reset"><svg><use href="#wi-restore"/></svg><span><span class="t" data-en="Reset all">全部恢复</span><small data-en="Clears every mark; click twice">清空所有标记，要点两次</small></span></button>
+   </div>
+  </span>
+ </div>
+</div>
+<textarea id="wb-copybox" hidden rows="8" aria-label="清单" data-en-aria="Change list"></textarea>

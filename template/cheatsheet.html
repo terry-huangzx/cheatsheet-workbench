@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>COURSE Final Cheatsheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* ===== page: Letter, 4 columns, 2 sides. Change size/margin/columns here and pass the same to wb.py build ===== */
+@page{size:letter;margin:4mm}
+html,body{margin:0;padding:0;background:#fff;color:#111}
+body{font:6pt/1.22 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet{column-count:4;column-gap:2mm;column-rule:.3px solid #bbb;column-fill:balance}
+@media print{#sheet{column-fill:auto}}
+/* ===== blocks ===== */
+h1{font-size:7.5pt;margin:0 0 .6mm;padding:0 0 .4mm;border-bottom:.8px solid #111}
+h2{font-size:6.6pt;margin:.9mm 0 .3mm;padding:.25mm .8mm;background:#dbe9fb;color:#0f3d7a;border-left:1.4px solid #1659ac;break-after:avoid;white-space:nowrap;overflow:hidden}
+h3{font-size:6.3pt;margin:.6mm 0 .1mm;break-after:avoid;border-bottom:.3px solid #9db8dc}
+p,li{margin:0 0 .35mm}
+ul,ol{margin:0 0 .4mm;padding-left:2.6mm}
+.eq{margin:.2mm 0 .4mm;padding-left:1mm;border-left:.6px solid #999;font-size:6.2pt}
+.eq .math-render{margin-right:1.5mm}
+table{border-collapse:collapse;width:100%;margin:.2mm 0 .5mm;font-size:5.7pt}
+th,td{border:.3px solid #aaa;padding:.15mm .5mm;vertical-align:top;text-align:left}
+th{background:#eee}
+tr{break-inside:avoid}
+code,pre{font:5.4pt/1.2 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:.2mm 0 .4mm;padding:.4mm .6mm;background:#f4f4f4;white-space:pre-wrap;break-inside:avoid}
+.pyq{border-top:.5px solid #888;padding:.4mm 0;break-inside:avoid}
+.pyqtitle{font-weight:700;margin:0 0 .2mm}
+.pyq p{margin:0 0 .25mm}
+.fig{break-inside:avoid;margin:.3mm 0}
+.fig svg{width:100%;height:auto;display:block}
+.note{color:#555}
+.src{color:#888;font-size:.85em;font-weight:400}
+b,strong{font-weight:700}
+.katex{font-size:1.05em}
+</style>
+</head>
+<body>
+<div id="sheet">
+
+<h1>COURSE · Final Cheatsheet</h1>
+
+<h2>01 | 第一个专题（最常考的放最前）</h2>
+
+<h3>AR(1) $X_t=\phi X_{t-1}+\epsilon_t$</h3>
+<p>平稳 ⟺ $|\phi|\lt 1$；$\gamma(0)=\sigma^2/(1-\phi^2)$；$\rho(h)=\phi^{|h|}$。<small class="src">L3 p.12</small></p>
+<div class="eq">$$\gamma(h)=\frac{\sigma^2\phi^{|h|}}{1-\phi^2}$$</div>
+<p><b>易错</b>：$\phi\lt 0$ 时 ACF 正负交替。</p>
+
+<h3>识别表</h3>
+<table>
+<tr><th>模型</th><th>ACF</th><th>PACF</th></tr>
+<tr><td>AR(p)</td><td>拖尾</td><td>lag p 后截尾</td></tr>
+<tr><td>MA(q)</td><td>lag q 后截尾</td><td>拖尾</td></tr>
+</table>
+
+<h3>R 代码</h3>
+<pre>fit &lt;- arima(x, order = c(1, 0, 0))
+predict(fit, n.ahead = 5)</pre>
+
+<div class="fig"><svg viewBox="0 0 200 40" role="img" aria-label="AR(1) ACF 示意"><g fill="#111"><rect x="5" y="5" width="4" height="30"/><rect x="25" y="14" width="4" height="21"/><rect x="45" y="20" width="4" height="15"/><rect x="65" y="25" width="4" height="10"/><rect x="85" y="28" width="4" height="7"/></g><line x1="0" y1="35" x2="200" y2="35" stroke="#111" stroke-width=".5"/></svg></div>
+
+<h2>历年真题 · 精简答案</h2>
+<div class="pyq">
+<p class="pyqtitle">PYQ 01 | 题目一句话概括</p>
+<p><b>题</b>：给定 $\rho(1)=0.4$，求 $\pi(2)$。</p>
+<p><b>答</b>：$\pi(2)=\dfrac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}=\dfrac{0-0.16}{0.84}=-0.1905$。</p>
+</div>
+
+</div>
+</body>
+</html>

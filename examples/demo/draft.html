@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Demo · Statistics &amp; Time Series Cheatsheet</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* ===== page: Letter, 3 columns, 1 side. Change size/margin/columns here and pass the same to wb.py build ===== */
+@page{size:letter;margin:4mm}
+html,body{margin:0;padding:0;background:#fff;color:#111}
+body{font:6pt/1.22 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sheet{column-count:3;column-gap:2mm;column-rule:.3px solid #bbb;column-fill:balance}
+@media print{#sheet{column-fill:auto}}
+/* ===== blocks ===== */
+h1{font-size:7.5pt;margin:0 0 .6mm;padding:0 0 .4mm;border-bottom:.8px solid #111}
+h2{font-size:6.6pt;margin:.9mm 0 .3mm;padding:.25mm .8mm;background:#dbe9fb;color:#0f3d7a;border-left:1.4px solid #1659ac;break-after:avoid;white-space:nowrap;overflow:hidden}
+h3{font-size:6.3pt;margin:.6mm 0 .1mm;break-after:avoid;border-bottom:.3px solid #9db8dc}
+p,li{margin:0 0 .35mm}
+ul,ol{margin:0 0 .4mm;padding-left:2.6mm}
+.eq{margin:.2mm 0 .4mm;padding-left:1mm;border-left:.6px solid #999;font-size:6.2pt}
+.eq .math-render{margin-right:1.5mm}
+table{border-collapse:collapse;width:100%;margin:.2mm 0 .5mm;font-size:5.7pt}
+th,td{border:.3px solid #aaa;padding:.15mm .5mm;vertical-align:top;text-align:left}
+th{background:#eee}
+tr{break-inside:avoid}
+code,pre{font:5.4pt/1.2 ui-monospace,Menlo,Consolas,monospace}
+pre{margin:.2mm 0 .4mm;padding:.4mm .6mm;background:#f4f4f4;white-space:pre-wrap;break-inside:avoid}
+.pyq{border-top:.5px solid #888;padding:.4mm 0;break-inside:avoid}
+.pyqtitle{font-weight:700;margin:0 0 .2mm}
+.pyq p{margin:0 0 .25mm}
+.fig{break-inside:avoid;margin:.3mm 0}
+.fig svg{width:100%;height:auto;display:block}
+.note{color:#555}
+.src{color:#888;font-size:.85em;font-weight:400}
+b,strong{font-weight:700}
+.katex{font-size:1.05em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5mm}
+.fig .lab{font-size:5pt;fill:#444}
+</style>
+</head>
+<body>
+<div id="sheet">
+
+<h1>Demo · Statistics &amp; Time Series Cheatsheet</h1>
+
+<h2>01 | 检验 Hypothesis tests</h2>
+<p>p-value $\lt\alpha$ ⇒ reject $H_0$；否则 fail to reject，<b>不等于</b>接受 $H_0$。p-value 是「$H_0$ 为真时看到这么极端数据的概率」，不是 $P(H_0\text{ 真})$。</p>
+<p>第一类错误 = 错拒真 $H_0$（概率 α）；第二类错误 = 没拒假 $H_0$（概率 β），power = 1 − β。样本量 ↑ ⇒ power ↑；α ↑ ⇒ β ↓。</p>
+<table>
+<tr><th>场景</th><th>检验</th><th>统计量 / 分布</th></tr>
+<tr><td>单均值，σ 已知</td><td>z test</td><td>$z=\frac{\bar x-\mu_0}{\sigma/\sqrt n}\sim N(0,1)$</td></tr>
+<tr><td>单均值，σ 未知</td><td>t test</td><td>$t=\frac{\bar x-\mu_0}{s/\sqrt n}\sim t_{n-1}$</td></tr>
+<tr><td>配对样本</td><td>paired t</td><td>对差值 $d_i$ 做单样本 t</td></tr>
+<tr><td>两组均值</td><td>Welch t</td><td>df 用 Satterthwaite</td></tr>
+<tr><td>两组方差</td><td>F test</td><td>$s_1^2/s_2^2\sim F_{n_1-1,n_2-1}$</td></tr>
+<tr><td>比例</td><td>z test</td><td>$\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}$</td></tr>
+<tr><td>列联表</td><td>χ² test</td><td>$\sum (O-E)^2/E$，df $=(r-1)(c-1)$</td></tr>
+<tr><td>多组均值</td><td>one-way ANOVA</td><td>$F=\frac{\mathrm{MSB}}{\mathrm{MSW}}\sim F_{k-1,N-k}$</td></tr>
+<tr><td>残差白噪声</td><td>Ljung–Box</td><td>$Q=n(n+2)\sum_{k=1}^{h} \frac{\hat\rho_k^2}{n-k}\sim\chi^2_{h-p-q}$</td></tr>
+<tr><td>单位根</td><td>ADF</td><td>$H_0$：有单位根（不平稳）</td></tr>
+</table>
+<p><b>多重比较</b>：做 m 个检验，Bonferroni 每个用 $\alpha/m$；FDR 用 Benjamini–Hochberg：$p_{(i)}\le i\alpha/m$ 的最大 i 以下全拒。</p>
+<p><b>单尾 vs 双尾</b>：双尾 p = 2 × 单尾 p（对称分布）。方向要在看数据<b>之前</b>定。</p>
+
+<h2>02 | 概率 Probability</h2>
+<h3>期望与方差 Expectation &amp; variance</h3>
+<p>线性：$E(aX+b)=aE X+b$；$\operatorname{Var}(aX+b)=a^2\operatorname{Var}X$。</p>
+<p>$\operatorname{Var}X=E X^2-(E X)^2$；$\operatorname{Cov}(X,Y)=E XY-E X\,E Y$；$\rho_{XY}=\operatorname{Cov}/(\sigma_X\sigma_Y)\in[-1,1]$。</p>
+<div class="eq">$$\operatorname{Var}\Big(\sum_i a_iX_i\Big)=\sum_i a_i^2\sigma_i^2+2\sum_{i\lt j}a_ia_j\sigma_{ij}$$</div>
+<p>向量形式：$\operatorname{Var}(AX)=A\Sigma A^\top$，$\operatorname{Cov}(AX,BX)=A\Sigma B^\top$；$X\sim N(\mu,\Sigma)$ ⇒ $AX\sim N(A\mu,A\Sigma A^\top)$。</p>
+<p>独立 ⇒ $\operatorname{Cov}=0$，但 $\operatorname{Cov}=0$ 不推出独立（联合正态除外）。</p>
+<h3>条件期望 Conditioning</h3>
+<p>全期望：$E X=E[E(X\mid Y)]$；全方差：$\operatorname{Var}X=E[\operatorname{Var}(X\mid Y)]+\operatorname{Var}[E(X\mid Y)]$。</p>
+<p>Bayes：$P(A_k\mid B)=\dfrac{P(B\mid A_k)P(A_k)}{\sum_j P(B\mid A_j)P(A_j)}$。</p>
+<p><b>易错</b>：Bayes 分母要对所有情形求和，漏一项结果就大于 1 或偏大。</p>
+<h3>不等式与极限 Inequalities &amp; limits</h3>
+<p>Markov：$P(X\ge a)\le E X/a$（$X\ge0$）。Chebyshev：$P(|X-\mu|\ge k\sigma)\le 1/k^2$。</p>
+<p>Jensen：$g$ 凸 ⇒ $g(E X)\le E g(X)$，如 $(E X)^2\le E X^2$。</p>
+<p>LLN：$\bar X\to\mu$。CLT：$\sqrt n(\bar X-\mu)/\sigma\to N(0,1)$；$n\ge 30$ 是经验法则，不是定理。</p>
+<p>MGF：$M_X(t)=E e^{tX}$，$E X^k=M^{(k)}(0)$；独立和的 MGF = MGF 之积。</p>
+
+<h2>03 | 常用分布 Distributions</h2>
+<table>
+<tr><th>分布</th><th>均值</th><th>方差</th><th>备注</th></tr>
+<tr><td>Bernoulli(p)</td><td>$p$</td><td>$p(1-p)$</td><td>二项是 n 个和</td></tr>
+<tr><td>Binomial(n,p)</td><td>$np$</td><td>$np(1-p)$</td><td>n 大用正态近似</td></tr>
+<tr><td>Geometric(p)</td><td>$1/p$</td><td>$(1-p)/p^2$</td><td>无记忆性（离散）</td></tr>
+<tr><td>Poisson(λ)</td><td>$\lambda$</td><td>$\lambda$</td><td>稀有事件计数</td></tr>
+<tr><td>Exp(λ)</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td><td>无记忆性</td></tr>
+<tr><td>Gamma(α,λ)</td><td>$\alpha/\lambda$</td><td>$\alpha/\lambda^2$</td><td>α 个 Exp 之和</td></tr>
+<tr><td>N(μ, σ²)</td><td>$\mu$</td><td>$\sigma^2$</td><td>线性组合仍正态</td></tr>
+<tr><td>Uniform(a,b)</td><td>$(a+b)/2$</td><td>$(b-a)^2/12$</td><td>峰度 9/5</td></tr>
+<tr><td>Beta(a,b)</td><td>$\frac{a}{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td><td>二项的共轭先验</td></tr>
+</table>
+<p>$Z_i$ iid $N(0,1)$：$\sum_{i=1}^k Z_i^2\sim\chi^2_k$；$Z/\sqrt{V/k}\sim t_k$；$(U/a)/(V/b)\sim F_{a,b}$。</p>
+<div class="fig"><svg viewBox="0 0 200 44" role="img" aria-label="正态密度与双尾拒绝域"><path d="M4 38 C40 38 60 36 75 22 C88 8 112 8 125 22 C140 36 160 38 196 38" fill="none" stroke="#111" stroke-width=".8"/><path d="M4 38 C30 38 50 37.5 62 34 L62 38 Z" fill="#c81e1e" opacity=".45"/><path d="M138 34 C150 37.5 170 38 196 38 L138 38 Z" fill="#c81e1e" opacity=".45"/><line x1="0" y1="38" x2="200" y2="38" stroke="#111" stroke-width=".5"/><line x1="100" y1="8" x2="100" y2="38" stroke="#888" stroke-width=".4" stroke-dasharray="1.5 1.5"/><text class="lab" x="45" y="30">α/2</text><text class="lab" x="146" y="30">α/2</text><text class="lab" x="94" y="43">0</text><text class="lab" x="55" y="43">−1.96</text><text class="lab" x="134" y="43">1.96</text></svg></div>
+
+<h2>04 | 估计 Estimation</h2>
+<h3>MLE 三步</h3>
+<p>① 写 log-likelihood $\ell(\theta)=\sum\log f(x_i;\theta)$；② 求导令 $\ell'(\theta)=0$；③ 检查二阶导 $\lt 0$。</p>
+<p>渐近：$\hat\theta\approx N\big(\theta,\,1/I_n(\theta)\big)$，$I_n=-E\,\ell''(\theta)=n\,I_1(\theta)$。不变性：$g(\theta)$ 的 MLE 是 $g(\hat\theta)$。</p>
+<h3>偏差与 MSE</h3>
+<p>$\mathrm{MSE}=\operatorname{Var}+\mathrm{Bias}^2$。$s^2=\frac1{n-1}\sum(x_i-\bar x)^2$ 无偏；除以 n 的版本是 MLE，有偏。</p>
+<p>Cramér–Rao：无偏估计 $\operatorname{Var}\hat\theta\ge 1/I_n(\theta)$。</p>
+<h3>Delta method</h3>
+<div class="eq">$$\sqrt n\big(g(\hat\theta)-g(\theta)\big)\to N\big(0,\;g'(\theta)^2\sigma^2\big)$$</div>
+<h3>置信区间 CI</h3>
+<div class="eq">$$\bar x\pm t_{n-1,\,0.975}\,\frac{s}{\sqrt n},\qquad \hat p\pm 1.96\sqrt{\hat p(1-\hat p)/n}$$</div>
+<p><b>解释</b>：95% 是<i>方法</i>的覆盖率，不是「μ 落在这个区间的概率」。</p>
+<p>Bootstrap：有放回抽 B 次，每次算 $\hat\theta^*$；percentile CI 取 $\hat\theta^*$ 的 2.5% 和 97.5% 分位。</p>
+
+<h2>05 | 回归 Regression</h2>
+<div class="eq">$$\hat\beta=(X^\top X)^{-1}X^\top y,\qquad \operatorname{Var}\hat\beta=\sigma^2(X^\top X)^{-1}$$</div>
+<p>$\hat\sigma^2=\mathrm{SSE}/(n-p-1)$；$t_j=\hat\beta_j/\mathrm{SE}(\hat\beta_j)\sim t_{n-p-1}$。</p>
+<p>$R^2=1-\mathrm{SSE}/\mathrm{SST}$；加变量 $R^2$ 只升不降，比较模型用 adjusted $R^2$、AIC 或 BIC。</p>
+<table>
+<tr><th>来源</th><th>df</th><th>SS</th><th>MS</th><th>F</th></tr>
+<tr><td>Regression</td><td>$p$</td><td>SSR</td><td>SSR/p</td><td>MSR/MSE</td></tr>
+<tr><td>Error</td><td>$n-p-1$</td><td>SSE</td><td>SSE/(n−p−1)</td><td></td></tr>
+<tr><td>Total</td><td>$n-1$</td><td>SST</td><td></td><td></td></tr>
+</table>
+<p>假设 LINE：线性、独立、正态、等方差。诊断四图：残差 vs 拟合（非线性）、QQ（正态）、scale-location（异方差）、leverage（强影响点，Cook's D $\gt 4/n$）。</p>
+<p>多重共线性：VIF $=1/(1-R_j^2)\gt 10$ 要处理。交互项 $x_1x_2$ 在时，主效应不能单独解释。</p>
+<p>Logistic：$\log\frac{p}{1-p}=x^\top\beta$；$e^{\beta_j}$ 是 $x_j$ 加 1 时的 odds ratio。检验用 deviance 差 $\sim\chi^2_{\Delta k}$。</p>
+<p>正则化：Ridge 加 $\lambda\sum\beta_j^2$（缩小不归零），Lasso 加 $\lambda\sum|\beta_j|$（能把系数压到 0，兼做变量选择）。</p>
+<pre>fit &lt;- lm(y ~ x1 + x2, data = d)
+summary(fit); confint(fit)
+plot(fit)            # 四张诊断图
+anova(fit0, fit)     # 嵌套模型 F 检验</pre>
+
+<h2>06 | 时间序列 Time series</h2>
+<h3>平稳 Stationarity</h3>
+<p>弱平稳：$E X_t=\mu$ 常数，$\operatorname{Cov}(X_t,X_{t+h})=\gamma(h)$ 只依赖 lag h。白噪声 WN(0,σ²)：不相关、等方差，不一定独立。</p>
+<p>样本 ACF：$\hat\rho(h)=\hat\gamma(h)/\hat\gamma(0)$；WN 下 $\hat\rho(h)\approx N(0,1/n)$，带宽 $\pm1.96/\sqrt n$。</p>
+<h3>AR(1) $X_t=\phi X_{t-1}+\epsilon_t$</h3>
+<p>平稳 ⟺ $|\phi|\lt 1$；$\gamma(0)=\sigma^2/(1-\phi^2)$；$\rho(h)=\phi^{|h|}$。</p>
+<p>$\phi\lt 0$ 时 ACF 正负交替；$\phi\to 1$ 时接近随机游走，ACF 衰减很慢。</p>
+<div class="fig"><svg viewBox="0 0 200 46" role="img" aria-label="AR(1) ACF 示意"><text class="lab" x="2" y="8">ACF, φ = 0.7</text><g fill="#1659ac"><rect x="10" y="12" width="5" height="30"/><rect x="30" y="21" width="5" height="21"/><rect x="50" y="27" width="5" height="15"/><rect x="70" y="32" width="5" height="10"/><rect x="90" y="35" width="5" height="7"/><rect x="110" y="37" width="5" height="5"/><rect x="130" y="38.5" width="5" height="3.5"/></g><line x1="0" y1="42" x2="200" y2="42" stroke="#111" stroke-width=".6"/><line x1="0" y1="36" x2="200" y2="36" stroke="#c81e1e" stroke-width=".5" stroke-dasharray="2 2"/><text class="lab" x="160" y="34">+1.96/√n</text></svg></div>
+<h3>MA(1) $X_t=\epsilon_t+\theta\epsilon_{t-1}$</h3>
+<p>$\rho(1)=\theta/(1+\theta^2)$，$|\rho(1)|\le 0.5$；$\rho(h)=0$（$h\ge 2$）。可逆 ⟺ $|\theta|\lt 1$。</p>
+<h3>ARMA(p,q) 与识别</h3>
+<p>$\phi(B)X_t=\theta(B)\epsilon_t$；平稳看 $\phi(z)=0$ 的根全在单位圆外，可逆看 $\theta(z)$ 的根。</p>
+<table>
+<tr><th>模型</th><th>ACF</th><th>PACF</th></tr>
+<tr><td>AR(p)</td><td>拖尾</td><td>lag p 后截尾</td></tr>
+<tr><td>MA(q)</td><td>lag q 后截尾</td><td>拖尾</td></tr>
+<tr><td>ARMA</td><td>拖尾</td><td>拖尾</td></tr>
+<tr><td>随机游走</td><td>极慢衰减</td><td>lag 1 ≈ 1</td></tr>
+</table>
+<h3>ARIMA 与预测 Forecasting</h3>
+<p>趋势 → 差分 $\nabla X_t=X_t-X_{t-1}$；季节 → $\nabla_s X_t=X_t-X_{t-s}$。过度差分会让 MA 根落在单位圆上。</p>
+<p>AR(1) h 步预测：$\hat X_{n+h}=\mu+\phi^h(X_n-\mu)$，MSE $=\sigma^2\frac{1-\phi^{2h}}{1-\phi^2}$，h 大时趋于 $\gamma(0)$。</p>
+<p>一般：$X_t=\sum\psi_j\epsilon_{t-j}$，$\mathrm{MSE}_h=\sigma^2\sum_{j=0}^{h-1}\psi_j^2$；95% PI $=\hat X\pm1.96\sqrt{\mathrm{MSE}_h}$。</p>
+<h3>Box–Jenkins 流程</h3>
+<p>① 画图、变换（log 稳方差）② 差分到平稳（ADF / KPSS）③ 看 ACF / PACF 定 p, q ④ 估计（MLE / CSS）⑤ 诊断残差（Ljung–Box、QQ）⑥ 用 AIC 比较候选模型 ⑦ 预测并给 PI。</p>
+<p>SARIMA$(p,d,q)\times(P,D,Q)_s$：季节项在 lag $s,2s,\dots$ 上看 ACF / PACF，规则同非季节项。</p>
+<h3>谱 Spectral</h3>
+<p>$f(\omega)=\sum_h\gamma(h)e^{-2\pi i\omega h}$，$\omega\in[-\tfrac12,\tfrac12]$；AR(1)：$f(\omega)=\frac{\sigma^2}{|1-\phi e^{-2\pi i\omega}|^2}$，$\phi\gt0$ 低频为主。周期图在 $\omega=1/T$ 处的峰对应周期 T。</p>
+<h3>ARCH(1) 波动率</h3>
+<p>$\epsilon_t=\sigma_t\nu_t$，$\sigma_t^2=\alpha_0+\alpha_1\epsilon_{t-1}^2$；无条件方差 $\alpha_0/(1-\alpha_1)$（需 $\alpha_1\lt1$）。$\epsilon_t$ 不相关但 $\epsilon_t^2$ 相关 → 看平方的 ACF。</p>
+<pre>fit &lt;- arima(x, order = c(1, 0, 1))
+tsdiag(fit)                       # 残差 + Ljung–Box
+predict(fit, n.ahead = 12)
+tseries::adf.test(x)              # 单位根</pre>
+
+<h2>07 | 贝叶斯 Bayesian</h2>
+<p>后验 ∝ 似然 × 先验。共轭：</p>
+<table>
+<tr><th>似然</th><th>先验</th><th>后验</th></tr>
+<tr><td>Binomial(n,p)</td><td>Beta(a,b)</td><td>Beta(a+x, b+n−x)</td></tr>
+<tr><td>Poisson(λ)</td><td>Gamma(α,β)</td><td>Gamma(α+Σx, β+n)</td></tr>
+<tr><td>N(μ,σ² 已知)</td><td>N(μ₀,τ²)</td><td>精度相加，均值按精度加权</td></tr>
+</table>
+<p>后验均值 Beta 例：$\frac{a+x}{a+b+n}$，在先验均值和 $\hat p=x/n$ 之间。</p>
+
+<h2>08 | 非参数与模型选择 Nonparametric &amp; selection</h2>
+<table>
+<tr><th>参数版</th><th>非参数版</th><th>用的是</th></tr>
+<tr><td>单样本 t</td><td>Wilcoxon signed-rank</td><td>差值的秩</td></tr>
+<tr><td>两样本 t</td><td>Mann–Whitney U</td><td>合并后的秩</td></tr>
+<tr><td>one-way ANOVA</td><td>Kruskal–Wallis</td><td>秩的组间差</td></tr>
+<tr><td>Pearson r</td><td>Spearman ρ</td><td>秩的相关</td></tr>
+<tr><td>拟合优度</td><td>Kolmogorov–Smirnov</td><td>$\sup|F_n-F_0|$</td></tr>
+</table>
+<p>Permutation test：在 $H_0$ 下打乱标签 B 次，p = 统计量不小于观测值的比例。</p>
+<p>$\mathrm{AIC}=-2\ell+2k$；$\mathrm{BIC}=-2\ell+k\log n$，n ≥ 8 时 BIC 惩罚更重、选的模型更小。k-fold CV：分 k 份，轮流留一份做测试，平均预测误差。</p>
+<p>偏差–方差权衡：模型越复杂，训练误差越小，测试误差先降后升。</p>
+
+<h2>09 | 查表值与易错汇总</h2>
+<table>
+<tr><th>水平</th><th>$z$</th><th>$t_{10}$</th><th>$t_{20}$</th><th>$t_{30}$</th><th>$\chi^2_1$</th></tr>
+<tr><td>90% 双尾</td><td>1.645</td><td>1.812</td><td>1.725</td><td>1.697</td><td>2.706</td></tr>
+<tr><td>95% 双尾</td><td>1.960</td><td>2.228</td><td>2.086</td><td>2.042</td><td>3.841</td></tr>
+<tr><td>99% 双尾</td><td>2.576</td><td>3.169</td><td>2.845</td><td>2.750</td><td>6.635</td></tr>
+</table>
+<ul>
+<li>标准差 σ vs 标准误 $\sigma/\sqrt n$：CI 和检验用标准误。</li>
+<li>相关 ≠ 因果；回归系数是「其他变量固定时」的效应。</li>
+<li>不显著 ≠ 没有效应，可能只是 power 不够。</li>
+<li>样本 ACF 在带内 ≠ 恰好为 0；单个 lag 超带不一定说明不是 WN（20 个 lag 里约 1 个会超）。</li>
+<li>平稳 ≠ 可逆；随机游走的方差 $t\sigma^2$ 随时间增长，不平稳。</li>
+<li>对数变换后预测要变回原尺度，PI 两端分别取 exp。</li>
+</ul>
+
+<h2>练习题 · 精简答案</h2>
+<div class="pyq">
+<p class="pyqtitle">Q1 | AR(1) 求方差和 ρ(2)</p>
+<p><b>题</b>：$\phi=0.6$，$\sigma^2=1$。</p>
+<p><b>答</b>：$\gamma(0)=1/(1-0.36)=1.5625$；$\rho(2)=0.6^2=0.36$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q2 | PACF 第二项</p>
+<p><b>题</b>：$\rho(1)=0.4$，$\rho(2)=0$。</p>
+<p><b>答</b>：$\pi(2)=\dfrac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}=\dfrac{-0.16}{0.84}=-0.1905$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q3 | 95% CI</p>
+<p><b>题</b>：$n=25$，$\bar x=10.2$，$s=2$。</p>
+<p><b>答</b>：$10.2\pm 2.064\times 2/5=10.2\pm0.83$ ⇒ $(9.37,\,11.03)$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q4 | Poisson 的 MLE 与 SE</p>
+<p><b>题</b>：$x=(2,4,3,5,1)$。</p>
+<p><b>答</b>：$\hat\lambda=\bar x=3$；$I_n=n/\lambda$ ⇒ $\mathrm{SE}=\sqrt{3/5}=0.775$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q5 | Bayes 检测题</p>
+<p><b>题</b>：患病率 1%，灵敏度 0.95，假阳性率 0.05，阳性后患病概率？</p>
+<p><b>答</b>：$\frac{0.95\times0.01}{0.95\times0.01+0.05\times0.99}=\frac{0.0095}{0.059}=0.161$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q6 | AR(1) 两步预测</p>
+<p><b>题</b>：$\mu=10$，$\phi=0.5$，$\sigma^2=4$，$X_n=14$。</p>
+<p><b>答</b>：$\hat X_{n+2}=10+0.25\times4=11$；MSE $=4(1+0.25)=5$ ⇒ 95% PI $11\pm4.38$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q7 | 回归系数的 t 检验</p>
+<p><b>题</b>：$n=30$，两个自变量，$\hat\beta_1=1.8$，$\mathrm{SE}=0.6$。</p>
+<p><b>答</b>：$t=3.0$，df $=27$，$t_{27,0.975}=2.052$ ⇒ 拒绝 $H_0:\beta_1=0$；95% CI $1.8\pm1.23=(0.57,\,3.03)$。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q8 | Beta–Binomial 后验</p>
+<p><b>题</b>：先验 Beta(2,2)，10 次里 7 次成功。</p>
+<p><b>答</b>：后验 Beta(9,5)，均值 $9/14=0.643$，在先验 0.5 和 $\hat p=0.7$ 之间。</p>
+</div>
+
+<div class="pyq">
+<p class="pyqtitle">Q9 | MA(1) 由 ρ(1) 反解 θ</p>
+<p><b>题</b>：$\rho(1)=0.4$，求可逆的 θ。</p>
+<p><b>答</b>：$0.4\theta^2-\theta+0.4=0$ ⇒ $\theta=2$ 或 $0.5$；可逆取 $\theta=0.5$。</p>
+</div>
+
+<div class="pyq">
+<p class="pyqtitle">Q10 | ARCH(1) 无条件方差</p>
+<p><b>题</b>：$\alpha_0=0.2$，$\alpha_1=0.5$，$\epsilon_{t-1}=2$。</p>
+<p><b>答</b>：无条件 $\operatorname{Var}=0.2/0.5=0.4$；条件 $\sigma_t^2=0.2+0.5\times4=2.2$，远大于 0.4 ⇒ 波动聚集。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q11 | 两样本比例</p>
+<p><b>题</b>：A 组 45/100，B 组 30/100，检验 $p_A=p_B$。</p>
+<p><b>答</b>：合并 $\hat p=0.375$，$\mathrm{SE}=\sqrt{0.375\cdot0.625\cdot(2/100)}=0.0685$；$z=0.15/0.0685=2.19\gt1.96$ ⇒ 拒绝。</p>
+</div>
+<div class="pyq">
+<p class="pyqtitle">Q12 | 随机游走预测</p>
+<p><b>题</b>：$X_t=X_{t-1}+\epsilon_t$，$\sigma^2=1$，$X_n=5$，求 h 步预测和 PI。</p>
+<p><b>答</b>：$\hat X_{n+h}=5$；MSE $=h$ ⇒ PI $5\pm1.96\sqrt h$，区间随 h 无限变宽。</p>
+</div>
+
+</div>
+</body>
+</html>
