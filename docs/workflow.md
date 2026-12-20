@@ -12,7 +12,7 @@ build/       渲染和构建出来的文件（可以随时重建）
 marks.json   用户的标记（从 artifact db 或工作台的「复制清单」来）
 ```
 
-**笔记还没整理好？** 先让 Claude 逐讲做学习笔记（[`prompts/extra-study-notes.md`](../prompts/extra-study-notes.md)），写法按 [`writing-for-humans.md`](writing-for-humans.md)。笔记理顺了，阶段 2 的考点清单几乎是现成的；笔记里讲不清的地方，cheatsheet 上也一定写不清。
+**笔记还没整理好？** 先让 Claude 逐讲做学习笔记（[`prompts/extra-study-notes.md`](../prompts/extra-study-notes.md)），写法按 [`note-writing-for-claude.md`](note-writing-for-claude.md)。笔记理顺了，阶段 2 的考点清单几乎是现成的；笔记里讲不清的地方，cheatsheet 上也一定写不清。
 
 ---
 
@@ -60,7 +60,7 @@ marks.json   用户的标记（从 artifact db 或工作台的「复制清单」
 
 **Claude 要做的事**
 
-1. 从 `template/cheatsheet.html` 开始，按 [`authoring-spec.md`](authoring-spec.md) 的格式、[`writing-for-humans.md`](writing-for-humans.md) 的写法写 `draft/cheatsheet.html`。
+1. 从 `template/cheatsheet.html` 开始，按 [`authoring-spec.md`](authoring-spec.md) 的格式、[`note-writing-for-claude.md`](note-writing-for-claude.md) 的写法写 `draft/cheatsheet.html`。
 2. 每条内容后面用 `<small class="src">L3 p.12</small>` 标出处。构建工作台时默认去掉（`--keep-src` 可以保留）。
 3. 写完一节就对照原文核实一遍公式、符号、成立条件和数字。
 4. 往年题按「题 / 答」写成 `.pyq` 块，答案写出关键步骤和最终数字。

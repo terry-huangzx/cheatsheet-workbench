@@ -47,7 +47,7 @@
 
 ## 文字
 
-先读 [`writing-for-humans.md`](writing-for-humans.md)（尤其第 11 节「cheatsheet 专属」）。要点：
+先读 [`note-writing-for-claude.md`](note-writing-for-claude.md)（尤其第 11 节「cheatsheet 专属」）。要点：
 
 - 术语用英文原词（考卷是英文），解释可以用中文。
 - 每个符号第一次出现时说清楚是什么。可以在开头放一个「符号速查」小表。

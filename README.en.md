@@ -35,7 +35,7 @@ print ◀─ ⑦ export PDF ◀─ ⑥ Claude edits the source ◀─ ⑤ you ma
 
 The full workflow is in [`docs/workflow.md`](docs/workflow.md): for every stage, what to do, what it produces and how to check it.
 
-**The most important doc is [`docs/writing-for-humans.md`](docs/writing-for-humans.md)**: how to write so a student actually understands. Every rule in it was set after the student pointed at something Claude wrote and said "I don't get this" or "this is wrong" over a whole semester. Among them: motivation first, explain every symbol, tiny numeric examples, one concept in one place, only claims with a source, and the places where Markdown math silently breaks. If your lecture notes are still a mess, start with [`prompts/extra-study-notes.md`](prompts/extra-study-notes.md) to turn each lecture into study notes.
+**The most important doc is [`docs/note-writing-for-claude.md`](docs/note-writing-for-claude.md)**: instructions to Claude on how to write notes its user can actually follow (in Chinese; Claude reads it either way). Every rule in it was set during a real semester, after the student pointed at something Claude wrote and said "I don't get this" or "this is wrong". Among them: motivation first, explain every symbol, tiny numeric examples, one concept in one place, only claims with a source, and the places where Markdown math silently breaks. If your lecture notes are still a mess, start with [`prompts/extra-study-notes.md`](prompts/extra-study-notes.md) to turn each lecture into study notes.
 
 > The docs and prompts are written in Chinese. Claude reads them fine either way and will talk to you in whatever language you write in.
 
@@ -81,7 +81,7 @@ Requires Python 3.9+, Node 18+ and Google Chrome (or Chromium; set its path with
 
 ```
 CLAUDE.md              Master instructions for Claude (workflow + hard rules)
-docs/writing-for-humans.md  How to write so a student actually understands (a semester of corrections; the most important doc)
+docs/note-writing-for-claude.md  For Claude: how to write notes the user can follow (a semester of corrections; the most important doc)
 docs/workflow.md       The seven stages in full
 docs/analysis.md       Stage 2: deciding what goes in, from notes and past exams
 docs/authoring-spec.md Stage 3: how to write the cheatsheet HTML

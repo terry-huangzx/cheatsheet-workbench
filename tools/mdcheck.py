@@ -2,7 +2,7 @@
 """Scan a Markdown file for the formatting mistakes that silently break math/bold rendering.
 
 Usage: python3 tools/mdcheck.py notes.md [more.md ...]
-Exit code 1 if anything is found. Rules come from docs/writing-for-humans.md §12.
+Exit code 1 if anything is found. Rules come from docs/note-writing-for-claude.md §12.
 """
 import re
 import sys

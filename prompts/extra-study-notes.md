@@ -1,6 +1,6 @@
 # 可选 · 先把一讲讲义做成看得懂的学习笔记
 
-（在做 cheatsheet 之前，或者平时学习用。一次做一讲；写法全部按 `docs/writing-for-humans.md`。）
+（在做 cheatsheet 之前，或者平时学习用。一次做一讲；写法全部按 `docs/note-writing-for-claude.md`。）
 
 请把 materials/ 里第 __ 讲的讲义做成中文学习笔记：
 
