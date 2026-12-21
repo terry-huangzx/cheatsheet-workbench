@@ -7,6 +7,7 @@
     "capture": "node capture/capture.mjs",
     "studio": "remotion studio",
     "music": "python3 music/make_music.py",
+    "cover": "remotion still Cover out/cover.png",
     "render": "remotion render Promo out/promo.mp4"
   },
   "dependencies": {
