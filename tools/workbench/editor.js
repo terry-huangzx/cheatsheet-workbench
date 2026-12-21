@@ -31,7 +31,7 @@ if (LANG === 'en') document.querySelectorAll('[data-en],[data-en-title],[data-en
   if (e.dataset.enAria) e.setAttribute('aria-label', e.dataset.enAria);
 });
 const ATOM = '.math-render, mjx-container, .katex, svg, img, .wb-atom';
-const SKIP = '.u, .wb-bar, .wb-help, #wb-copybox, script, style, title, svg, .katex, mjx-container, .math-render, textarea';
+const SKIP = '.u, .wb-bar, .wb-help, #wb-copybox, .wb-insbox, .wb-ins, script, style, title, svg, .katex, mjx-container, .math-render, textarea';
 const CJK = '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}';
 const W = `(?:(?![${CJK}])[\\p{L}\\p{N}\\p{M}_])`;
 const TOK = new RegExp(`[${CJK}]|${W}+(?:[.'’]${W}+)*|\\S`, 'gu');
@@ -93,12 +93,12 @@ function resolve(id){
 const textHash = (i, j) => (i < 0 || j >= N || i > j) ? '' : hsh(T.slice(i, j + 1).join(''));
 
 // ---------- 4. state ----------
-// gone/del/bd: Set of unit indexes; col/hl: Map index -> color
-let gone = new Set(), del = new Set(), bd = new Set(), col = new Map(), hl = new Map(), lost = [];
+// gone/del/bd: Set of unit indexes; col/hl: Map index -> color; ins: Map '12a' (after unit 12) / '12b' (before) -> {t, nl}
+let gone = new Set(), del = new Set(), bd = new Set(), col = new Map(), hl = new Map(), ins = new Map(), lost = [];
 let sel = new Set(), anchor = null, cursor = null;
 const hist = [];
-function snapshot(){ hist.push(JSON.stringify([[...gone], [...del], [...bd], [...col], [...hl]])); if (hist.length > 300) hist.shift(); }
-function restore(s){ const [g, d, b, c, h] = JSON.parse(s); gone = new Set(g); del = new Set(d); bd = new Set(b); col = new Map(c); hl = new Map(h); }
+function snapshot(){ hist.push(JSON.stringify([[...gone], [...del], [...bd], [...col], [...hl], [...ins]])); if (hist.length > 300) hist.shift(); }
+function restore(s){ const [g, d, b, c, h, a] = JSON.parse(s); gone = new Set(g); del = new Set(d); bd = new Set(b); col = new Map(c); hl = new Map(h); ins = new Map(a || []); }
 
 // saved format v3: runs of consecutive units with the same mark
 const KINDS = [['gone', () => gone], ['del', () => del], ['bd', () => bd], ['col', () => col], ['hl', () => hl]];
@@ -117,6 +117,12 @@ function runs(){
     }
     if (s !== null) flush(idx[idx.length - 1]);
   }
+  // typed-in text: one run per insertion, anchored on the unit it sits next to; v = the text, t = the words around the spot
+  for (const [key, o] of [...ins].sort((x, y) => parseInt(x[0]) - parseInt(y[0]))) {
+    const i = parseInt(key), before = key.endsWith('b');
+    const r = {k: 'ins', a: SID[i], b: SID[i], n: 1, h: textHash(i, i), s: SEC[i], p: before ? 'before' : 'after', v: o.t, t: insCtx(i, before, 24)};
+    if (o.nl) r.nl = 1; out.push(r);
+  }
   return out;
 }
 function toSaved(){ return {v: 3, runs: runs(), lost, units: N, updatedAt: new Date().toISOString()}; }
@@ -129,10 +135,11 @@ function locate(r){
 }
 function loadSaved(o){
   if (!o || o.v !== 3) return false;
-  gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); lost = [];
+  gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); ins = new Map(); lost = [];
   for (const r of [...(o.runs || []), ...(o.lost || [])]) {
     const s = locate(r);
     if (s < 0) { lost.push(r); continue; }
+    if (r.k === 'ins') { if (r.v) ins.set(s + (r.p === 'before' ? 'b' : 'a'), {t: r.v, nl: !!r.nl}); continue; }
     for (let i = s; i < s + r.n; i++) {
       if (r.k === 'gone') gone.add(i); else if (r.k === 'del') del.add(i); else if (r.k === 'bd') bd.add(i);
       else if (r.k === 'col') col.set(i, r.v); else if (r.k === 'hl') hl.set(i, r.v);
@@ -143,15 +150,49 @@ function loadSaved(o){
 
 // ---------- 5. paint ----------
 const BLOCKS = [...SHEET.querySelectorAll('p, li, tr, h1, h2, h3, h4, .eq, .pyq, pre, dd, dt')].map(el => [el, [...el.querySelectorAll('.u')].map(u => +u.dataset.u)]).filter(([, ks]) => ks.length);
+const WORDY = new RegExp(`^(?![${CJK}])[\\p{L}\\p{N}$(]`, 'u'), ENDY = new RegExp(`(?![${CJK}])[\\p{L}\\p{N}$),.;:!?]$`, 'u');
+const boxOf = i => i >= 0 && i < N ? units[i].closest(BLOCK_SEL) : null;
+// the words next to an insertion point, from the same paragraph / cell only
+function insCtx(i, before, len){
+  const box = boxOf(i); let a = i, b = i;
+  if (before) while (b + 1 < N && boxOf(b + 1) === box && b - i < 11) b++; else while (a > 0 && boxOf(a - 1) === box && i - a < 11) a--;
+  let t = '';  // keep the spaces that sit between units (e.g. after a <b>…</b>)
+  for (let k = a; k <= b; k++) {
+    t += RAW[k];
+    if (k < b && !/\s$/.test(RAW[k])) { const r = document.createRange(); r.setStartAfter(units[k]); r.setEndBefore(units[k + 1]); if (/\s/.test(r.toString())) t += ' '; }
+  }
+  t = t.replace(/\s+/g, ' ').trim();
+  if (t.length <= len) return t;
+  t = before ? t.slice(0, len) : t.slice(-len);
+  if (/\s/.test(t)) t = before ? t.replace(/\s+\S*$/, '') : t.replace(/^\S*\s+/, '');  // don't cut a word in half
+  return before ? t + '…' : '…' + t;
+}
+function paintIns(){
+  SHEET.querySelectorAll('.wb-ins').forEach(e => e.remove());
+  for (const [key, o] of ins) {
+    const i = parseInt(key), before = key.endsWith('b'), u = units[i]; if (!u) continue;
+    const sp = document.createElement('span'); sp.className = 'wb-ins' + (o.nl ? ' blk' : ''); sp.dataset.key = key;
+    let t = o.t;
+    if (!o.nl) {  // put a space between Latin words, never between CJK characters
+      const nb = before ? i - 1 : i + 1, same = boxOf(nb) && boxOf(nb) === boxOf(i);
+      const left = before ? (same ? units[nb].textContent : '') : u.textContent, right = before ? u.textContent : (same ? units[nb].textContent : '');
+      if (left && !/\s$/.test(left) && ENDY.test(left) && WORDY.test(t)) t = ' ' + t;
+      if (right && !/^\s/.test(right) && ENDY.test(t) && WORDY.test(right) && !/\s$/.test(t)) t = t + ' ';
+    }
+    sp.textContent = t;
+    before ? u.before(sp) : u.after(sp);
+  }
+}
 function paint(){
+  paintIns();
   for (let i = 0; i < N; i++) {
     const el = units[i], cl = el.classList;
     cl.toggle('del', del.has(i)); cl.toggle('gone', gone.has(i)); cl.toggle('bd', bd.has(i)); cl.toggle('sel', sel.has(i));
     el.style.color = col.get(i) || ''; el.style.backgroundColor = hl.get(i) || '';
   }
-  BLOCKS.forEach(([el, ks]) => el.classList.toggle('wb-empty', ks.every(k => gone.has(k))));
+  BLOCKS.forEach(([el, ks]) => el.classList.toggle('wb-empty', ks.every(k => gone.has(k)) && !el.querySelector('.wb-ins')));
   selUI();
-  $('wb-ndel').textContent = del.size + tr(' 划线 / ', ' struck / ') + gone.size + tr(' 已删', ' deleted');
+  $('wb-ndel').textContent = del.size + tr(' 划线 / ', ' struck / ') + gone.size + tr(' 已删 / ', ' deleted / ') + ins.size + tr(' 处加字', ' added');
   $('wb-ncol').textContent = new Set([...col.keys(), ...hl.keys(), ...bd]).size;
   $('wb-lost').hidden = !lost.length; $('wb-nlost').textContent = lost.length;
   schedPages();
@@ -199,6 +240,7 @@ SHEET.addEventListener('mouseover', e => {
 });
 window.addEventListener('mouseup', () => { if (drag) { document.body.classList.remove('dragging'); setTimeout(() => { drag = null; }, 0); } });
 SHEET.addEventListener('click', e => {
+  const w = e.target.closest('.wb-ins'); if (w) { e.preventDefault(); openIns(w.dataset.key, w); return; }
   const u = e.target.closest('.u'); if (!u) return;
   e.preventDefault();
   if (moved) { moved = false; return; }
@@ -249,13 +291,14 @@ $('wb-new').onclick = function(){ this.setAttribute('aria-pressed', document.bod
 let armed = false;
 $('wb-reset').onclick = function(){
   if (!armed) { armed = true; label(this, tr('再点一次确认', 'Click again to confirm')); setTimeout(() => { armed = false; label(this, tr('全部恢复', 'Reset all')); }, 3000); return; }
-  armed = false; label(this, tr('全部恢复', 'Reset all')); closePops(); snapshot(); gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); paint(); queue();
+  armed = false; label(this, tr('全部恢复', 'Reset all')); closePops(); snapshot(); gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); ins = new Map(); paint(); queue();
 };
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea')) return;
   const mod = e.metaKey || e.ctrlKey;
   if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
   else if (mod && e.key.toLowerCase() === 'b') { e.preventDefault(); $('wb-bd').click(); }
+  else if (e.key === 'Enter' && sel.size && !e.target.closest('button')) { e.preventDefault(); $('wb-ins').click(); }
   else if (e.key === 'Delete' || e.key === 'Backspace') { if (sel.size) { e.preventDefault(); $('wb-del').click(); } }
   else if (e.key === 'Escape') { if ([...document.querySelectorAll('.wb-bar .pop')].some(p => !p.hidden)) closePops(); else setSel(new Set()); }
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && cursor !== null) {
@@ -266,6 +309,59 @@ document.addEventListener('keydown', e => {
     units[c].scrollIntoView({block: 'nearest', inline: 'nearest'});
   }
 });
+
+// ---------- 7b. add typed text ----------
+// One insertion per side of a unit. Opening on a spot that already has text edits it; an empty box removes it.
+const IB = $('wb-insbox'), ITX = $('wb-ins-text');
+ITX.placeholder = tr('打字……  Enter 确定 · Shift+Enter 换行 · 公式可写 $...$', 'Type…  Enter to add · Shift+Enter new line · formulas as $...$');
+let insAt = null;  // {lo, hi, key0}: the selection's ends, and the key being edited (null when new)
+const insKey = side => (side === 'b' ? insAt.lo : insAt.hi) + side;
+function insSide(side){
+  insAt.side = side;
+  IB.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.p === side));
+  const i = side === 'b' ? insAt.lo : insAt.hi, ctx = insCtx(i, side === 'b', 14);
+  $('wb-ins-title').textContent = side === 'b' ? tr('加在「' + ctx + '」前面', 'Before “' + ctx + '”') : tr('加在「' + ctx + '」后面', 'After “' + ctx + '”');
+}
+function placeBox(el){
+  const r = el.getBoundingClientRect(), w = IB.offsetWidth, h = IB.offsetHeight;
+  let top = r.bottom + 8; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+  IB.style.top = top + 'px'; IB.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px';
+}
+function openIns(key, el){
+  closeIns(true);
+  if (key) { const i = parseInt(key); insAt = {lo: i, hi: i, key0: key}; }
+  else { if (!sel.size) return; const ks = [...sel]; insAt = {lo: Math.min(...ks), hi: Math.max(...ks), key0: null}; }
+  const side = key ? key.slice(-1) : 'a', o = ins.get(key || insKey(side));
+  if (!key && o) insAt.key0 = insKey(side);  // the spot already has text: edit it
+  insSide(side);
+  ITX.value = o ? o.t : ''; $('wb-ins-nl').checked = !!(o && o.nl);
+  $('wb-ins-del').hidden = !insAt.key0; label($('wb-ins-ok'), insAt.key0 ? tr('改好了', 'Save') : tr('加上', 'Add'));
+  IB.hidden = false;
+  const anchor = el || SHEET.querySelector(`.wb-ins[data-key="${insAt.key0}"]`) || units[insAt.hi];
+  if (anchor.classList.contains('wb-ins')) anchor.classList.add('editing');
+  placeBox(anchor); ITX.focus(); ITX.select();
+}
+function closeIns(quiet){ if (IB.hidden && quiet) return; IB.hidden = true; insAt = null; if (document.activeElement === ITX) ITX.blur(); SHEET.querySelectorAll('.wb-ins.editing').forEach(e => e.classList.remove('editing')); }
+function commitIns(remove){
+  if (!insAt) return;
+  const t = ITX.value.replace(/\s+$/, '').replace(/^\n+/, ''), key = insKey(insAt.side), nl = $('wb-ins-nl').checked;
+  const old = insAt.key0 && ins.get(insAt.key0);
+  if (!remove && !t.trim() && !old) { closeIns(); return; }
+  snapshot();
+  if (insAt.key0) ins.delete(insAt.key0);
+  if (!remove && t.trim()) ins.set(key, {t, nl});
+  closeIns(); paint(); queue();
+}
+$('wb-ins').onclick = () => openIns(null);
+$('wb-ins-ok').onclick = () => commitIns(false);
+$('wb-ins-del').onclick = () => commitIns(true);
+$('wb-ins-cancel').onclick = () => closeIns();
+IB.querySelectorAll('.seg button').forEach(b => b.onclick = () => { insSide(b.dataset.p); ITX.focus(); });
+ITX.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); commitIns(false); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeIns(); }
+});
+document.addEventListener('mousedown', e => { if (!IB.hidden && !e.target.closest('.wb-insbox, .wb-ins, #wb-ins')) closeIns(); });
 
 // ---------- 8. save ----------
 let ref = null, timer = null, busy = false, again = false;
@@ -279,8 +375,10 @@ async function write(){
 }
 function queue(){ local(); clearTimeout(timer); timer = setTimeout(write, 700); }
 
-const KNAME = LANG === 'en' ? {gone: 'deleted', del: 'struck', bd: 'bold', col: 'colour', hl: 'highlight'} : {gone: '删', del: '划线', bd: '加粗', col: '字色', hl: '高亮'};
-function listText(rs){ return rs.map(r => KNAME[r.k] + (r.v ? r.v : '') + ' [' + r.s + '] ' + r.t).join('\n'); }
+const KNAME = LANG === 'en' ? {gone: 'deleted', del: 'struck', bd: 'bold', col: 'colour', hl: 'highlight', ins: 'added'} : {gone: '删', del: '划线', bd: '加粗', col: '字色', hl: '高亮', ins: '加字'};
+function listText(rs){ return rs.map(r => r.k === 'ins'
+  ? KNAME.ins + ' [' + r.s + '] ' + (r.p === 'before' ? tr('在「' + r.t + '」前面', 'before “' + r.t + '”') : tr('在「' + r.t + '」后面', 'after “' + r.t + '”')) + (r.nl ? tr('（另起一行）', ' (own line)') : '') + tr('：', ': ') + r.v
+  : KNAME[r.k] + (r.v ? r.v : '') + ' [' + r.s + '] ' + r.t).join('\n'); }
 function showBox(t){ const ta = $('wb-copybox'); ta.hidden = false; ta.value = t; ta.focus(); ta.select(); }
 $('wb-copy').onclick = function(){
   const rs = runs(), t = tr('工作台修改（' + rs.length + ' 处）:\n', 'Workbench changes (' + rs.length + '):\n') + listText(rs) + (lost.length ? tr('\n\n对不上的标记（' + lost.length + ' 处）:\n', '\n\nMarks not found (' + lost.length + '):\n') + listText(lost) : ''), btn = this;
@@ -292,7 +390,11 @@ $('wb-lost').onclick = () => showBox(tr('源文件改过后找不到原位置的
 function cleanHTML(){
   const d = document.documentElement.cloneNode(true);
   d.querySelectorAll('.wb-bar, .wb-help, #wb-copybox, script, style#wb-css, .pgmark, .pglab, .pgover').forEach(e => e.remove());
-  d.querySelectorAll('.u.del, .u.gone, .wb-empty').forEach(e => e.remove());
+  d.querySelectorAll('.u.del, .u.gone, .wb-empty, .wb-insbox').forEach(e => e.remove());
+  d.querySelectorAll('.wb-ins').forEach(e => {  // typed text becomes ordinary text; its own line stays a block
+    if (e.classList.contains('blk')) { const b = document.createElement('span'); b.style.display = 'block'; b.textContent = e.textContent; e.replaceWith(b); }
+    else e.replaceWith(document.createTextNode(e.textContent));
+  });
   d.querySelectorAll('.u').forEach(e => {
     if (e.classList.contains('bd')) e.style.fontWeight = '700';
     const plain = e.classList.contains('ut') && !e.getAttribute('style');
@@ -379,7 +481,7 @@ function measurePages(){ try {
 
 // ---------- 11. boot ----------
 window.WB = {units, SID, T, RAW, SEC, toSaved, loadSaved, runs, cleanHTML, measurePages, paint,
-  state: () => ({gone, del, bd, col, hl, lost}), set: o => { if (o.gone) gone = o.gone; if (o.del) del = o.del; if (o.bd) bd = o.bd; if (o.col) col = o.col; if (o.hl) hl = o.hl; paint(); }};
+  state: () => ({gone, del, bd, col, hl, ins, lost}), set: o => { if (o.gone) gone = o.gone; if (o.del) del = o.del; if (o.bd) bd = o.bd; if (o.col) col = o.col; if (o.hl) hl = o.hl; if (o.ins) ins = o.ins; paint(); }};
 try { if (window.WB_MARKS) loadSaved(window.WB_MARKS); else loadSaved(JSON.parse(localStorage.getItem(CFG.storageKey) || 'null')); } catch (e) {}
 paint(); setZoom(zoom);
 (async () => {

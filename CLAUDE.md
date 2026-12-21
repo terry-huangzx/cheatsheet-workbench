@@ -12,7 +12,7 @@
 | 2 考点分析 | 讲义 × 往年题 × 复习提纲 → 每个考点打分 → 决定放什么、按什么顺序、各占多少栏 | `analysis/01-inventory.md`、`analysis/02-outline.md` | analysis.md |
 | 3 初稿 | 按大纲写 HTML，公式用 `$...$` | `draft/cheatsheet.html` | authoring-spec.md |
 | 4 排版 | 渲染公式、建工作台、量页数、调到刚好 N 页 | `build/workbench.html` | workflow.md §4 |
-| 5 用户标记 | 用户在工作台划掉 / 改色 / 高亮 / 加粗，或在聊天里提要求 | 标记（db 或 `marks.json`） | workbench.md |
+| 5 用户标记 | 用户在工作台划掉 / 加字 / 改色 / 高亮 / 加粗，或在聊天里提要求 | 标记（db 或 `marks.json`） | workbench.md |
 | 6 应用修改 | 按标记和要求改源文件，重建，确认标记没丢 | 新的 `build/workbench.html` | workbench.md §Claude |
 | 7 导出 | 导出干净 HTML + PDF，PDF 页数必须 = N | `build/clean.pdf` | workflow.md §7 |
 

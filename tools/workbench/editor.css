@@ -92,6 +92,31 @@
 .u.gone,.wb-empty{display:none!important}
 .u.bd{font-weight:700}
 body.hide .u.del{display:none}
+/* typed-in text: shown in violet on screen, plain in the export */
+.wb-ins{color:#6d28d9;background:#f3ecff;box-shadow:inset 0 -1.5px 0 #8b5cf6;cursor:text;white-space:pre-wrap;border-radius:2px}
+.wb-ins:hover{background:#e9ddff}
+.wb-ins.blk{display:block}
+.wb-ins.editing{outline:1.5px solid #7c3aed}
+.wb-insbox{position:fixed;z-index:50;width:340px;box-sizing:border-box;padding:10px;background:#fff;border:1px solid #e4e4e7;border-radius:12px;
+ box-shadow:0 12px 32px rgba(24,24,27,.16),0 2px 6px rgba(24,24,27,.06);font:450 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",system-ui,sans-serif;color:#18181b}
+.wb-insbox[hidden]{display:none}
+.wb-insbox *{box-sizing:border-box;font:inherit}
+.wb-insbox .ihead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#71717a}
+.wb-insbox .ihead>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-insbox .seg{display:inline-flex;border:1px solid #e4e4e7;border-radius:7px;overflow:hidden;flex:none}
+.wb-insbox .seg button{border:0;background:#fff;padding:3px 8px;font-size:12px;color:#52525b;cursor:pointer}
+.wb-insbox .seg button.on{background:#ede5ff;color:#5b21b6;font-weight:600}
+.wb-insbox textarea{display:block;width:100%;resize:vertical;min-height:58px;padding:7px 8px;border:1px solid #d4d4d8;border-radius:8px;font-size:13.5px;line-height:1.45;outline:none}
+.wb-insbox textarea:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.wb-insbox .irow{display:flex;align-items:center;gap:6px;margin-top:8px}
+.wb-insbox .irow label{display:inline-flex;align-items:center;gap:5px;color:#52525b;cursor:pointer;font-size:12.5px}
+.wb-insbox .sp{flex:1}
+.wb-insbox .irow button{border:0;border-radius:7px;height:30px;padding:0 11px;cursor:pointer;background:transparent;color:#3f3f46}
+.wb-insbox .irow button:hover{background:#f4f4f5}
+.wb-insbox .irow .danger{color:#b91c1c}
+.wb-insbox .irow .danger[hidden]{display:none}
+.wb-insbox .irow .ok{background:#7c3aed;color:#fff;font-weight:600}
+.wb-insbox .irow .ok:hover{background:#6d28d9}
 body.shownew .new{box-shadow:inset 3px 0 0 #16a34a;background:#ecfdf3}
 body.dragging{user-select:none;-webkit-user-select:none}
 @media screen{
@@ -104,4 +129,4 @@ body.dragging{user-select:none;-webkit-user-select:none}
  html{background:#ececef}
  #sheetwrap{margin:6px 14px 40px;box-shadow:0 1px 2px rgba(24,24,27,.06),0 8px 28px rgba(24,24,27,.08)}
 }
-@media print{#sheetwrap{zoom:1!important}.pgmark,.pglab,.pgover,.wb-bar,.wb-help,#wb-copybox{display:none!important}.u.sel{box-shadow:none;outline:none}.u.del,.u.gone{display:none}}
+@media print{#sheetwrap{zoom:1!important}.wb-ins{color:inherit;background:none;box-shadow:none}.wb-insbox{display:none!important}.pgmark,.pglab,.pgover,.wb-bar,.wb-help,#wb-copybox{display:none!important}.u.sel{box-shadow:none;outline:none}.u.del,.u.gone{display:none}}

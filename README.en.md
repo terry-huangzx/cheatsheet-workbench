@@ -51,6 +51,7 @@ The full workflow is in [`docs/workflow.md`](docs/workflow.md): for every stage,
 | Double-click / <kbd>Alt</kbd>+click / "Grow" | Clause (up to punctuation) → paragraph/cell → row/problem → whole table |
 | <kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> | Grow or shrink the selection one unit at a time |
 | <kbd>Delete</kbd> | Strike out (reversible); "⋯ → Delete all struck text" actually deletes and reflows |
+| <kbd>Enter</kbd> / "Add text" | Type new text after (or before) the selection, optionally on its own line; it shows in violet and you can click it to edit or remove it. The export turns it into ordinary text, and the page meter counts it |
 | Text colour / Highlight | Split buttons: the left half reuses the last colour, the small arrow opens 6 presets plus a custom picker; colour and highlight are independent |
 | <kbd>Cmd/Ctrl</kbd>+<kbd>B</kbd> | Bold |
 | <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> | Undo |

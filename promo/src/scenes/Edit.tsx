@@ -13,7 +13,7 @@ const drag = (tag: string, n: number) => Array.from({length: n}, (_, i) => `${ta
 // frame numbers inside this scene (30 fps). The scene starts on a beat, so multiples of 18 are beats.
 const T = {
   strike1: 118, strike2: 214, strike3: 268, grow: 318, g2: 424, g3: 470,
-  hl: 530, col: 600, fits: 690, ding: 738, end: 864,
+  ins: 530, hl: 638, col: 708, fits: 798, ding: 846, end: 972,
 };
 
 const events: Ev[] = [
@@ -48,6 +48,13 @@ const events: Ev[] = [
   // two more problems, sped up
   ...run(T.g2, ['g2-grow-hover', 'g2-grow-1', 'g2-grow-2-aim', 'g2-grow-2', 'g2-grow-3-aim', 'g2-grow-3', 'g2-grow-strike-aim', 'g2-grow-strike'], 5, {travel: 5, sound: false}),
   ...run(T.g3, ['g3-grow-hover', 'g3-grow-1', 'g3-grow-2-aim', 'g3-grow-2', 'g3-grow-3-aim', 'g3-grow-3', 'g3-grow-strike-aim', 'g3-grow-strike'], 5, {travel: 5, sound: false}),
+  // type a note in: click the spot, "Add text", type, Enter
+  {shot: 'ins-hover', at: T.ins, travel: 20, tag: '点一下要加的位置', tagFor: 24},
+  {shot: 'ins-click', at: T.ins + 8},
+  {shot: 'ins-open-aim', at: T.ins + 30, travel: 16},
+  {shot: 'ins-open', at: T.ins + 36, tag: '点「加字」', icon: true, tagFor: 20},
+  ...run(T.ins + 46, ['ins-type1', 'ins-type2', 'ins-type3', 'ins-type4', 'ins-type5', 'ins-type6'], 4),
+  {shot: 'ins-done', at: T.ins + 74, tag: '按 Enter', tagFor: 20},
   // highlight a sentence
   {shot: 'hl-hover', at: T.hl, travel: 20, tag: '拖选', tagFor: 20},
   ...run(T.hl + 5, drag('hl', 5), 3, {linear: true, travel: 3}),
@@ -78,7 +85,9 @@ const camera: Cam[] = [
   // stay on the problem cards; the toolbar clicks are named by the labels instead
   {at: T.grow - 10, region: region(690, 690, 420, 170)},
   {at: T.g2 - 6, region: region(690, 690, 420, 290), dur: 16},
-  {at: T.hl - 20, region: region(0, 0, 820, 320)},
+  {at: T.ins - 20, region: region(0, 0, 600, 390)}, // the sentence, the toolbar button and the text box
+  {at: T.ins + 74, region: region(20, 150, 440, 110), dur: 12}, // the typed note, up close
+  {at: T.hl - 12, region: region(0, 0, 820, 320), dur: 18},
   {at: T.col - 20, region: region(250, 0, 620, 730)},
   {at: T.fits, region: region(0, 0, 960, 330)},
   {at: T.fits + 42, region: region(0, 0, 400, 80), dur: 20, zoomMax: 3.4}, // the green meter, up close
@@ -93,7 +102,8 @@ export const Edit: React.FC = () => (
       <Caption text="初稿*超了一页*，页数计直接变红" from={6} to={96} tone="red" />
       <Caption text="拖选一句，点*划掉*" from={T.strike1 - 6} to={T.grow - 14} />
       <Caption text="*双击* + 扩大选区：整道题一起选中" from={T.grow} to={T.g2 + 30} />
-      <Caption text="同样，再删两道 ⏩" from={T.g2 + 34} to={T.hl - 24} />
+      <Caption text="同样，再删两道 ⏩" from={T.g2 + 34} to={T.ins - 24} />
+      <Caption text="缺什么？*手打*加上一句" from={T.ins - 6} to={T.hl - 10} />
       <Caption text="字色、高亮、加粗：*重点*一眼看到" from={T.hl - 6} to={T.fits - 4} />
       <Caption text="打开*预览删后*……" from={T.fits + 4} to={T.ding - 6} />
       <Caption text="刚好*一页*！" from={T.ding} to={T.end - 6} big tone="green" />

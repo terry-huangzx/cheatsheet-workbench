@@ -133,6 +133,31 @@ b,strong{font-weight:700}
 .u.gone,.wb-empty{display:none!important}
 .u.bd{font-weight:700}
 body.hide .u.del{display:none}
+/* typed-in text: shown in violet on screen, plain in the export */
+.wb-ins{color:#6d28d9;background:#f3ecff;box-shadow:inset 0 -1.5px 0 #8b5cf6;cursor:text;white-space:pre-wrap;border-radius:2px}
+.wb-ins:hover{background:#e9ddff}
+.wb-ins.blk{display:block}
+.wb-ins.editing{outline:1.5px solid #7c3aed}
+.wb-insbox{position:fixed;z-index:50;width:340px;box-sizing:border-box;padding:10px;background:#fff;border:1px solid #e4e4e7;border-radius:12px;
+ box-shadow:0 12px 32px rgba(24,24,27,.16),0 2px 6px rgba(24,24,27,.06);font:450 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",system-ui,sans-serif;color:#18181b}
+.wb-insbox[hidden]{display:none}
+.wb-insbox *{box-sizing:border-box;font:inherit}
+.wb-insbox .ihead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:#71717a}
+.wb-insbox .ihead>span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-insbox .seg{display:inline-flex;border:1px solid #e4e4e7;border-radius:7px;overflow:hidden;flex:none}
+.wb-insbox .seg button{border:0;background:#fff;padding:3px 8px;font-size:12px;color:#52525b;cursor:pointer}
+.wb-insbox .seg button.on{background:#ede5ff;color:#5b21b6;font-weight:600}
+.wb-insbox textarea{display:block;width:100%;resize:vertical;min-height:58px;padding:7px 8px;border:1px solid #d4d4d8;border-radius:8px;font-size:13.5px;line-height:1.45;outline:none}
+.wb-insbox textarea:focus{border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.wb-insbox .irow{display:flex;align-items:center;gap:6px;margin-top:8px}
+.wb-insbox .irow label{display:inline-flex;align-items:center;gap:5px;color:#52525b;cursor:pointer;font-size:12.5px}
+.wb-insbox .sp{flex:1}
+.wb-insbox .irow button{border:0;border-radius:7px;height:30px;padding:0 11px;cursor:pointer;background:transparent;color:#3f3f46}
+.wb-insbox .irow button:hover{background:#f4f4f5}
+.wb-insbox .irow .danger{color:#b91c1c}
+.wb-insbox .irow .danger[hidden]{display:none}
+.wb-insbox .irow .ok{background:#7c3aed;color:#fff;font-weight:600}
+.wb-insbox .irow .ok:hover{background:#6d28d9}
 body.shownew .new{box-shadow:inset 3px 0 0 #16a34a;background:#ecfdf3}
 body.dragging{user-select:none;-webkit-user-select:none}
 @media screen{
@@ -145,12 +170,13 @@ body.dragging{user-select:none;-webkit-user-select:none}
  html{background:#ececef}
  #sheetwrap{margin:6px 14px 40px;box-shadow:0 1px 2px rgba(24,24,27,.06),0 8px 28px rgba(24,24,27,.08)}
 }
-@media print{#sheetwrap{zoom:1!important}.pgmark,.pglab,.pgover,.wb-bar,.wb-help,#wb-copybox{display:none!important}.u.sel{box-shadow:none;outline:none}.u.del,.u.gone{display:none}}
+@media print{#sheetwrap{zoom:1!important}.wb-ins{color:inherit;background:none;box-shadow:none}.wb-insbox{display:none!important}.pgmark,.pglab,.pgover,.wb-bar,.wb-help,#wb-copybox{display:none!important}.u.sel{box-shadow:none;outline:none}.u.del,.u.gone{display:none}}
 </style></head>
 <body><div class="wb-bar" role="toolbar" aria-label="工作台" data-en-aria="Workbench">
  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="wi-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
   <symbol id="wi-strike" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M16.5 6.5C15.4 5.2 13.9 4.5 12 4.5c-2.6 0-4.3 1.4-4.3 3.2 0 1.3.8 2.2 2.3 2.8"/><path d="M7.5 17c1 1.6 2.6 2.5 4.6 2.5 2.6 0 4.3-1.4 4.3-3.3 0-.9-.3-1.6-1-2.2"/></symbol>
+  <symbol id="wi-ins" viewBox="0 0 24 24"><path d="M5 4.5h4M5 19.5h4M7 4.5v15"/><path d="M16 8.5v7"/><path d="M12.5 12h7"/></symbol>
   <symbol id="wi-restore" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
   <symbol id="wi-grow" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="m20 4-6.5 6.5"/><path d="m4 20 6.5-6.5"/></symbol>
   <symbol id="wi-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 6.5-6.5"/><path d="M3.5 20.5 10 14"/></symbol>
@@ -182,6 +208,7 @@ body.dragging{user-select:none;-webkit-user-select:none}
  <div class="grp">
   <button type="button" class="tb" id="wb-del" data-needsel title="划掉选中的内容 (Delete)" data-en-title="Strike out the selection (Delete)"><svg><use href="#wi-strike"/></svg><span class="t" data-en="Strike">划掉</span></button>
   <button type="button" class="tb" id="wb-undel" data-needsel title="恢复选中的划线" data-en-title="Un-strike the selection"><svg><use href="#wi-restore"/></svg><span class="t" data-en="Restore">恢复</span></button>
+  <button type="button" class="tb" id="wb-ins" data-needsel title="在选中内容旁边手打加一段字 (Enter)" data-en-title="Type new text next to the selection (Enter)"><svg><use href="#wi-ins"/></svg><span class="t" data-en="Add text">加字</span></button>
   <button type="button" class="ib" id="wb-grow" data-needsel data-tip="扩大选区" data-en-tip="Grow selection" aria-label="扩大选区" data-en-aria="Grow selection"><svg><use href="#wi-grow"/></svg></button>
   <button type="button" class="ib" id="wb-shrink" data-needsel data-tip="缩小选区" data-en-tip="Shrink selection" aria-label="缩小选区" data-en-aria="Shrink selection"><svg><use href="#wi-shrink"/></svg></button>
  </div>
@@ -235,7 +262,7 @@ body.dragging{user-select:none;-webkit-user-select:none}
   <span class="pop-host">
    <button type="button" class="ib" data-pop="wb-pop-help" aria-haspopup="true" data-tip="说明" data-en-tip="Help" aria-label="说明" data-en-aria="Help"><svg><use href="#wi-help"/></svg></button>
    <div class="pop pop-r wide" id="wb-pop-help" hidden>
-    <p class="wb-help" data-en-html="&lt;b&gt;Click&lt;/b&gt; selects one word, one CJK character, one punctuation mark or one whole formula. &lt;b&gt;Drag&lt;/b&gt; to select a run; &lt;kbd&gt;Shift&lt;/kbd&gt;+click extends from the last click; &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+click adds or removes one unit; &lt;b&gt;double-click&lt;/b&gt; or &lt;kbd&gt;Alt&lt;/kbd&gt;+click grows the selection (clause → paragraph → row/problem → table); &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; nudges it.&lt;br&gt;&lt;kbd&gt;Delete&lt;/kbd&gt; strikes · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;B&lt;/kbd&gt; bold · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; undo · &lt;kbd&gt;Esc&lt;/kbd&gt; deselect. Changes save automatically."><b>点</b>选一个字 / 一个英文词 / 一个标点 / 一整个公式。<b>拖动</b>连选；<kbd>Shift</kbd>+点 从上次的位置连到这里；<kbd>Cmd/Ctrl</kbd>+点 追加或去掉一个；<b>双击</b>或 <kbd>Alt</kbd>+点 扩大选区（短语 → 整段 → 整行/整题 → 整表）；<kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 逐个伸缩。<br><kbd>Delete</kbd> 划掉 · <kbd>Cmd/Ctrl</kbd>+<kbd>B</kbd> 加粗 · <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> 撤销 · <kbd>Esc</kbd> 取消选择。修改自动保存。</p>
+    <p class="wb-help" data-en-html="&lt;b&gt;Click&lt;/b&gt; selects one word, one CJK character, one punctuation mark or one whole formula. &lt;b&gt;Drag&lt;/b&gt; to select a run; &lt;kbd&gt;Shift&lt;/kbd&gt;+click extends from the last click; &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+click adds or removes one unit; &lt;b&gt;double-click&lt;/b&gt; or &lt;kbd&gt;Alt&lt;/kbd&gt;+click grows the selection (clause → paragraph → row/problem → table); &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; nudges it.&lt;br&gt;&lt;kbd&gt;Enter&lt;/kbd&gt; adds typed text next to the selection (click added text to edit it) · &lt;kbd&gt;Delete&lt;/kbd&gt; strikes · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;B&lt;/kbd&gt; bold · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; undo · &lt;kbd&gt;Esc&lt;/kbd&gt; deselect. Changes save automatically."><b>点</b>选一个字 / 一个英文词 / 一个标点 / 一整个公式。<b>拖动</b>连选；<kbd>Shift</kbd>+点 从上次的位置连到这里；<kbd>Cmd/Ctrl</kbd>+点 追加或去掉一个；<b>双击</b>或 <kbd>Alt</kbd>+点 扩大选区（短语 → 整段 → 整行/整题 → 整表）；<kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 逐个伸缩。<br><kbd>Enter</kbd> 在选中处手打加字（点加上的字可以再改）· <kbd>Delete</kbd> 划掉 · <kbd>Cmd/Ctrl</kbd>+<kbd>B</kbd> 加粗 · <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> 撤销 · <kbd>Esc</kbd> 取消选择。修改自动保存。</p>
    </div>
   </span>
   <span class="pop-host">
@@ -251,6 +278,12 @@ body.dragging{user-select:none;-webkit-user-select:none}
  </div>
 </div>
 <textarea id="wb-copybox" hidden rows="8" aria-label="清单" data-en-aria="Change list"></textarea>
+<div class="wb-insbox" id="wb-insbox" role="dialog" aria-label="加字" data-en-aria="Add text" hidden>
+ <div class="ihead"><span id="wb-ins-title"></span><span class="seg"><button type="button" data-p="b" data-en="Before">加在前面</button><button type="button" data-p="a" data-en="After">加在后面</button></span></div>
+ <textarea id="wb-ins-text" rows="3" placeholder="打字……  Enter 确定 · Shift+Enter 换行 · 公式可写 $...$" data-en-title="" aria-label="要加的字" data-en-aria="Text to add"></textarea>
+ <div class="irow"><label><input type="checkbox" id="wb-ins-nl"> <span data-en="On its own line">另起一行</span></label><span class="sp"></span>
+  <button type="button" class="ghost danger" id="wb-ins-del" data-en="Remove">删掉这段</button><button type="button" class="ghost" id="wb-ins-cancel" data-en="Cancel">取消</button><button type="button" class="ok" id="wb-ins-ok" data-en="Add">加上</button></div>
+</div>
 
 <div id="sheetwrap"><div id="sheet">
 
@@ -663,7 +696,7 @@ if (LANG === 'en') document.querySelectorAll('[data-en],[data-en-title],[data-en
   if (e.dataset.enAria) e.setAttribute('aria-label', e.dataset.enAria);
 });
 const ATOM = '.math-render, mjx-container, .katex, svg, img, .wb-atom';
-const SKIP = '.u, .wb-bar, .wb-help, #wb-copybox, script, style, title, svg, .katex, mjx-container, .math-render, textarea';
+const SKIP = '.u, .wb-bar, .wb-help, #wb-copybox, .wb-insbox, .wb-ins, script, style, title, svg, .katex, mjx-container, .math-render, textarea';
 const CJK = '\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}\\p{Script=Hangul}';
 const W = `(?:(?![${CJK}])[\\p{L}\\p{N}\\p{M}_])`;
 const TOK = new RegExp(`[${CJK}]|${W}+(?:[.'’]${W}+)*|\\S`, 'gu');
@@ -725,12 +758,12 @@ function resolve(id){
 const textHash = (i, j) => (i < 0 || j >= N || i > j) ? '' : hsh(T.slice(i, j + 1).join(''));
 
 // ---------- 4. state ----------
-// gone/del/bd: Set of unit indexes; col/hl: Map index -> color
-let gone = new Set(), del = new Set(), bd = new Set(), col = new Map(), hl = new Map(), lost = [];
+// gone/del/bd: Set of unit indexes; col/hl: Map index -> color; ins: Map '12a' (after unit 12) / '12b' (before) -> {t, nl}
+let gone = new Set(), del = new Set(), bd = new Set(), col = new Map(), hl = new Map(), ins = new Map(), lost = [];
 let sel = new Set(), anchor = null, cursor = null;
 const hist = [];
-function snapshot(){ hist.push(JSON.stringify([[...gone], [...del], [...bd], [...col], [...hl]])); if (hist.length > 300) hist.shift(); }
-function restore(s){ const [g, d, b, c, h] = JSON.parse(s); gone = new Set(g); del = new Set(d); bd = new Set(b); col = new Map(c); hl = new Map(h); }
+function snapshot(){ hist.push(JSON.stringify([[...gone], [...del], [...bd], [...col], [...hl], [...ins]])); if (hist.length > 300) hist.shift(); }
+function restore(s){ const [g, d, b, c, h, a] = JSON.parse(s); gone = new Set(g); del = new Set(d); bd = new Set(b); col = new Map(c); hl = new Map(h); ins = new Map(a || []); }
 
 // saved format v3: runs of consecutive units with the same mark
 const KINDS = [['gone', () => gone], ['del', () => del], ['bd', () => bd], ['col', () => col], ['hl', () => hl]];
@@ -749,6 +782,12 @@ function runs(){
     }
     if (s !== null) flush(idx[idx.length - 1]);
   }
+  // typed-in text: one run per insertion, anchored on the unit it sits next to; v = the text, t = the words around the spot
+  for (const [key, o] of [...ins].sort((x, y) => parseInt(x[0]) - parseInt(y[0]))) {
+    const i = parseInt(key), before = key.endsWith('b');
+    const r = {k: 'ins', a: SID[i], b: SID[i], n: 1, h: textHash(i, i), s: SEC[i], p: before ? 'before' : 'after', v: o.t, t: insCtx(i, before, 24)};
+    if (o.nl) r.nl = 1; out.push(r);
+  }
   return out;
 }
 function toSaved(){ return {v: 3, runs: runs(), lost, units: N, updatedAt: new Date().toISOString()}; }
@@ -761,10 +800,11 @@ function locate(r){
 }
 function loadSaved(o){
   if (!o || o.v !== 3) return false;
-  gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); lost = [];
+  gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); ins = new Map(); lost = [];
   for (const r of [...(o.runs || []), ...(o.lost || [])]) {
     const s = locate(r);
     if (s < 0) { lost.push(r); continue; }
+    if (r.k === 'ins') { if (r.v) ins.set(s + (r.p === 'before' ? 'b' : 'a'), {t: r.v, nl: !!r.nl}); continue; }
     for (let i = s; i < s + r.n; i++) {
       if (r.k === 'gone') gone.add(i); else if (r.k === 'del') del.add(i); else if (r.k === 'bd') bd.add(i);
       else if (r.k === 'col') col.set(i, r.v); else if (r.k === 'hl') hl.set(i, r.v);
@@ -775,15 +815,49 @@ function loadSaved(o){
 
 // ---------- 5. paint ----------
 const BLOCKS = [...SHEET.querySelectorAll('p, li, tr, h1, h2, h3, h4, .eq, .pyq, pre, dd, dt')].map(el => [el, [...el.querySelectorAll('.u')].map(u => +u.dataset.u)]).filter(([, ks]) => ks.length);
+const WORDY = new RegExp(`^(?![${CJK}])[\\p{L}\\p{N}$(]`, 'u'), ENDY = new RegExp(`(?![${CJK}])[\\p{L}\\p{N}$),.;:!?]$`, 'u');
+const boxOf = i => i >= 0 && i < N ? units[i].closest(BLOCK_SEL) : null;
+// the words next to an insertion point, from the same paragraph / cell only
+function insCtx(i, before, len){
+  const box = boxOf(i); let a = i, b = i;
+  if (before) while (b + 1 < N && boxOf(b + 1) === box && b - i < 11) b++; else while (a > 0 && boxOf(a - 1) === box && i - a < 11) a--;
+  let t = '';  // keep the spaces that sit between units (e.g. after a <b>…</b>)
+  for (let k = a; k <= b; k++) {
+    t += RAW[k];
+    if (k < b && !/\s$/.test(RAW[k])) { const r = document.createRange(); r.setStartAfter(units[k]); r.setEndBefore(units[k + 1]); if (/\s/.test(r.toString())) t += ' '; }
+  }
+  t = t.replace(/\s+/g, ' ').trim();
+  if (t.length <= len) return t;
+  t = before ? t.slice(0, len) : t.slice(-len);
+  if (/\s/.test(t)) t = before ? t.replace(/\s+\S*$/, '') : t.replace(/^\S*\s+/, '');  // don't cut a word in half
+  return before ? t + '…' : '…' + t;
+}
+function paintIns(){
+  SHEET.querySelectorAll('.wb-ins').forEach(e => e.remove());
+  for (const [key, o] of ins) {
+    const i = parseInt(key), before = key.endsWith('b'), u = units[i]; if (!u) continue;
+    const sp = document.createElement('span'); sp.className = 'wb-ins' + (o.nl ? ' blk' : ''); sp.dataset.key = key;
+    let t = o.t;
+    if (!o.nl) {  // put a space between Latin words, never between CJK characters
+      const nb = before ? i - 1 : i + 1, same = boxOf(nb) && boxOf(nb) === boxOf(i);
+      const left = before ? (same ? units[nb].textContent : '') : u.textContent, right = before ? u.textContent : (same ? units[nb].textContent : '');
+      if (left && !/\s$/.test(left) && ENDY.test(left) && WORDY.test(t)) t = ' ' + t;
+      if (right && !/^\s/.test(right) && ENDY.test(t) && WORDY.test(right) && !/\s$/.test(t)) t = t + ' ';
+    }
+    sp.textContent = t;
+    before ? u.before(sp) : u.after(sp);
+  }
+}
 function paint(){
+  paintIns();
   for (let i = 0; i < N; i++) {
     const el = units[i], cl = el.classList;
     cl.toggle('del', del.has(i)); cl.toggle('gone', gone.has(i)); cl.toggle('bd', bd.has(i)); cl.toggle('sel', sel.has(i));
     el.style.color = col.get(i) || ''; el.style.backgroundColor = hl.get(i) || '';
   }
-  BLOCKS.forEach(([el, ks]) => el.classList.toggle('wb-empty', ks.every(k => gone.has(k))));
+  BLOCKS.forEach(([el, ks]) => el.classList.toggle('wb-empty', ks.every(k => gone.has(k)) && !el.querySelector('.wb-ins')));
   selUI();
-  $('wb-ndel').textContent = del.size + tr(' 划线 / ', ' struck / ') + gone.size + tr(' 已删', ' deleted');
+  $('wb-ndel').textContent = del.size + tr(' 划线 / ', ' struck / ') + gone.size + tr(' 已删 / ', ' deleted / ') + ins.size + tr(' 处加字', ' added');
   $('wb-ncol').textContent = new Set([...col.keys(), ...hl.keys(), ...bd]).size;
   $('wb-lost').hidden = !lost.length; $('wb-nlost').textContent = lost.length;
   schedPages();
@@ -831,6 +905,7 @@ SHEET.addEventListener('mouseover', e => {
 });
 window.addEventListener('mouseup', () => { if (drag) { document.body.classList.remove('dragging'); setTimeout(() => { drag = null; }, 0); } });
 SHEET.addEventListener('click', e => {
+  const w = e.target.closest('.wb-ins'); if (w) { e.preventDefault(); openIns(w.dataset.key, w); return; }
   const u = e.target.closest('.u'); if (!u) return;
   e.preventDefault();
   if (moved) { moved = false; return; }
@@ -881,13 +956,14 @@ $('wb-new').onclick = function(){ this.setAttribute('aria-pressed', document.bod
 let armed = false;
 $('wb-reset').onclick = function(){
   if (!armed) { armed = true; label(this, tr('再点一次确认', 'Click again to confirm')); setTimeout(() => { armed = false; label(this, tr('全部恢复', 'Reset all')); }, 3000); return; }
-  armed = false; label(this, tr('全部恢复', 'Reset all')); closePops(); snapshot(); gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); paint(); queue();
+  armed = false; label(this, tr('全部恢复', 'Reset all')); closePops(); snapshot(); gone = new Set(); del = new Set(); bd = new Set(); col = new Map(); hl = new Map(); ins = new Map(); paint(); queue();
 };
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, textarea')) return;
   const mod = e.metaKey || e.ctrlKey;
   if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
   else if (mod && e.key.toLowerCase() === 'b') { e.preventDefault(); $('wb-bd').click(); }
+  else if (e.key === 'Enter' && sel.size && !e.target.closest('button')) { e.preventDefault(); $('wb-ins').click(); }
   else if (e.key === 'Delete' || e.key === 'Backspace') { if (sel.size) { e.preventDefault(); $('wb-del').click(); } }
   else if (e.key === 'Escape') { if ([...document.querySelectorAll('.wb-bar .pop')].some(p => !p.hidden)) closePops(); else setSel(new Set()); }
   else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && cursor !== null) {
@@ -898,6 +974,59 @@ document.addEventListener('keydown', e => {
     units[c].scrollIntoView({block: 'nearest', inline: 'nearest'});
   }
 });
+
+// ---------- 7b. add typed text ----------
+// One insertion per side of a unit. Opening on a spot that already has text edits it; an empty box removes it.
+const IB = $('wb-insbox'), ITX = $('wb-ins-text');
+ITX.placeholder = tr('打字……  Enter 确定 · Shift+Enter 换行 · 公式可写 $...$', 'Type…  Enter to add · Shift+Enter new line · formulas as $...$');
+let insAt = null;  // {lo, hi, key0}: the selection's ends, and the key being edited (null when new)
+const insKey = side => (side === 'b' ? insAt.lo : insAt.hi) + side;
+function insSide(side){
+  insAt.side = side;
+  IB.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.p === side));
+  const i = side === 'b' ? insAt.lo : insAt.hi, ctx = insCtx(i, side === 'b', 14);
+  $('wb-ins-title').textContent = side === 'b' ? tr('加在「' + ctx + '」前面', 'Before “' + ctx + '”') : tr('加在「' + ctx + '」后面', 'After “' + ctx + '”');
+}
+function placeBox(el){
+  const r = el.getBoundingClientRect(), w = IB.offsetWidth, h = IB.offsetHeight;
+  let top = r.bottom + 8; if (top + h > innerHeight - 8) top = Math.max(8, r.top - h - 8);
+  IB.style.top = top + 'px'; IB.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left)) + 'px';
+}
+function openIns(key, el){
+  closeIns(true);
+  if (key) { const i = parseInt(key); insAt = {lo: i, hi: i, key0: key}; }
+  else { if (!sel.size) return; const ks = [...sel]; insAt = {lo: Math.min(...ks), hi: Math.max(...ks), key0: null}; }
+  const side = key ? key.slice(-1) : 'a', o = ins.get(key || insKey(side));
+  if (!key && o) insAt.key0 = insKey(side);  // the spot already has text: edit it
+  insSide(side);
+  ITX.value = o ? o.t : ''; $('wb-ins-nl').checked = !!(o && o.nl);
+  $('wb-ins-del').hidden = !insAt.key0; label($('wb-ins-ok'), insAt.key0 ? tr('改好了', 'Save') : tr('加上', 'Add'));
+  IB.hidden = false;
+  const anchor = el || SHEET.querySelector(`.wb-ins[data-key="${insAt.key0}"]`) || units[insAt.hi];
+  if (anchor.classList.contains('wb-ins')) anchor.classList.add('editing');
+  placeBox(anchor); ITX.focus(); ITX.select();
+}
+function closeIns(quiet){ if (IB.hidden && quiet) return; IB.hidden = true; insAt = null; if (document.activeElement === ITX) ITX.blur(); SHEET.querySelectorAll('.wb-ins.editing').forEach(e => e.classList.remove('editing')); }
+function commitIns(remove){
+  if (!insAt) return;
+  const t = ITX.value.replace(/\s+$/, '').replace(/^\n+/, ''), key = insKey(insAt.side), nl = $('wb-ins-nl').checked;
+  const old = insAt.key0 && ins.get(insAt.key0);
+  if (!remove && !t.trim() && !old) { closeIns(); return; }
+  snapshot();
+  if (insAt.key0) ins.delete(insAt.key0);
+  if (!remove && t.trim()) ins.set(key, {t, nl});
+  closeIns(); paint(); queue();
+}
+$('wb-ins').onclick = () => openIns(null);
+$('wb-ins-ok').onclick = () => commitIns(false);
+$('wb-ins-del').onclick = () => commitIns(true);
+$('wb-ins-cancel').onclick = () => closeIns();
+IB.querySelectorAll('.seg button').forEach(b => b.onclick = () => { insSide(b.dataset.p); ITX.focus(); });
+ITX.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); commitIns(false); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeIns(); }
+});
+document.addEventListener('mousedown', e => { if (!IB.hidden && !e.target.closest('.wb-insbox, .wb-ins, #wb-ins')) closeIns(); });
 
 // ---------- 8. save ----------
 let ref = null, timer = null, busy = false, again = false;
@@ -911,8 +1040,10 @@ async function write(){
 }
 function queue(){ local(); clearTimeout(timer); timer = setTimeout(write, 700); }
 
-const KNAME = LANG === 'en' ? {gone: 'deleted', del: 'struck', bd: 'bold', col: 'colour', hl: 'highlight'} : {gone: '删', del: '划线', bd: '加粗', col: '字色', hl: '高亮'};
-function listText(rs){ return rs.map(r => KNAME[r.k] + (r.v ? r.v : '') + ' [' + r.s + '] ' + r.t).join('\n'); }
+const KNAME = LANG === 'en' ? {gone: 'deleted', del: 'struck', bd: 'bold', col: 'colour', hl: 'highlight', ins: 'added'} : {gone: '删', del: '划线', bd: '加粗', col: '字色', hl: '高亮', ins: '加字'};
+function listText(rs){ return rs.map(r => r.k === 'ins'
+  ? KNAME.ins + ' [' + r.s + '] ' + (r.p === 'before' ? tr('在「' + r.t + '」前面', 'before “' + r.t + '”') : tr('在「' + r.t + '」后面', 'after “' + r.t + '”')) + (r.nl ? tr('（另起一行）', ' (own line)') : '') + tr('：', ': ') + r.v
+  : KNAME[r.k] + (r.v ? r.v : '') + ' [' + r.s + '] ' + r.t).join('\n'); }
 function showBox(t){ const ta = $('wb-copybox'); ta.hidden = false; ta.value = t; ta.focus(); ta.select(); }
 $('wb-copy').onclick = function(){
   const rs = runs(), t = tr('工作台修改（' + rs.length + ' 处）:\n', 'Workbench changes (' + rs.length + '):\n') + listText(rs) + (lost.length ? tr('\n\n对不上的标记（' + lost.length + ' 处）:\n', '\n\nMarks not found (' + lost.length + '):\n') + listText(lost) : ''), btn = this;
@@ -924,7 +1055,11 @@ $('wb-lost').onclick = () => showBox(tr('源文件改过后找不到原位置的
 function cleanHTML(){
   const d = document.documentElement.cloneNode(true);
   d.querySelectorAll('.wb-bar, .wb-help, #wb-copybox, script, style#wb-css, .pgmark, .pglab, .pgover').forEach(e => e.remove());
-  d.querySelectorAll('.u.del, .u.gone, .wb-empty').forEach(e => e.remove());
+  d.querySelectorAll('.u.del, .u.gone, .wb-empty, .wb-insbox').forEach(e => e.remove());
+  d.querySelectorAll('.wb-ins').forEach(e => {  // typed text becomes ordinary text; its own line stays a block
+    if (e.classList.contains('blk')) { const b = document.createElement('span'); b.style.display = 'block'; b.textContent = e.textContent; e.replaceWith(b); }
+    else e.replaceWith(document.createTextNode(e.textContent));
+  });
   d.querySelectorAll('.u').forEach(e => {
     if (e.classList.contains('bd')) e.style.fontWeight = '700';
     const plain = e.classList.contains('ut') && !e.getAttribute('style');
@@ -1011,7 +1146,7 @@ function measurePages(){ try {
 
 // ---------- 11. boot ----------
 window.WB = {units, SID, T, RAW, SEC, toSaved, loadSaved, runs, cleanHTML, measurePages, paint,
-  state: () => ({gone, del, bd, col, hl, lost}), set: o => { if (o.gone) gone = o.gone; if (o.del) del = o.del; if (o.bd) bd = o.bd; if (o.col) col = o.col; if (o.hl) hl = o.hl; paint(); }};
+  state: () => ({gone, del, bd, col, hl, ins, lost}), set: o => { if (o.gone) gone = o.gone; if (o.del) del = o.del; if (o.bd) bd = o.bd; if (o.col) col = o.col; if (o.hl) hl = o.hl; if (o.ins) ins = o.ins; paint(); }};
 try { if (window.WB_MARKS) loadSaved(window.WB_MARKS); else loadSaved(JSON.parse(localStorage.getItem(CFG.storageKey) || 'null')); } catch (e) {}
 paint(); setZoom(zoom);
 (async () => {

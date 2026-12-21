@@ -2,6 +2,7 @@
  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="wi-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
   <symbol id="wi-strike" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M16.5 6.5C15.4 5.2 13.9 4.5 12 4.5c-2.6 0-4.3 1.4-4.3 3.2 0 1.3.8 2.2 2.3 2.8"/><path d="M7.5 17c1 1.6 2.6 2.5 4.6 2.5 2.6 0 4.3-1.4 4.3-3.3 0-.9-.3-1.6-1-2.2"/></symbol>
+  <symbol id="wi-ins" viewBox="0 0 24 24"><path d="M5 4.5h4M5 19.5h4M7 4.5v15"/><path d="M16 8.5v7"/><path d="M12.5 12h7"/></symbol>
   <symbol id="wi-restore" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
   <symbol id="wi-grow" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="m20 4-6.5 6.5"/><path d="m4 20 6.5-6.5"/></symbol>
   <symbol id="wi-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 6.5-6.5"/><path d="M3.5 20.5 10 14"/></symbol>
@@ -33,6 +34,7 @@
  <div class="grp">
   <button type="button" class="tb" id="wb-del" data-needsel title="划掉选中的内容 (Delete)" data-en-title="Strike out the selection (Delete)"><svg><use href="#wi-strike"/></svg><span class="t" data-en="Strike">划掉</span></button>
   <button type="button" class="tb" id="wb-undel" data-needsel title="恢复选中的划线" data-en-title="Un-strike the selection"><svg><use href="#wi-restore"/></svg><span class="t" data-en="Restore">恢复</span></button>
+  <button type="button" class="tb" id="wb-ins" data-needsel title="在选中内容旁边手打加一段字 (Enter)" data-en-title="Type new text next to the selection (Enter)"><svg><use href="#wi-ins"/></svg><span class="t" data-en="Add text">加字</span></button>
   <button type="button" class="ib" id="wb-grow" data-needsel data-tip="扩大选区" data-en-tip="Grow selection" aria-label="扩大选区" data-en-aria="Grow selection"><svg><use href="#wi-grow"/></svg></button>
   <button type="button" class="ib" id="wb-shrink" data-needsel data-tip="缩小选区" data-en-tip="Shrink selection" aria-label="缩小选区" data-en-aria="Shrink selection"><svg><use href="#wi-shrink"/></svg></button>
  </div>
@@ -86,7 +88,7 @@
   <span class="pop-host">
    <button type="button" class="ib" data-pop="wb-pop-help" aria-haspopup="true" data-tip="说明" data-en-tip="Help" aria-label="说明" data-en-aria="Help"><svg><use href="#wi-help"/></svg></button>
    <div class="pop pop-r wide" id="wb-pop-help" hidden>
-    <p class="wb-help" data-en-html="&lt;b&gt;Click&lt;/b&gt; selects one word, one CJK character, one punctuation mark or one whole formula. &lt;b&gt;Drag&lt;/b&gt; to select a run; &lt;kbd&gt;Shift&lt;/kbd&gt;+click extends from the last click; &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+click adds or removes one unit; &lt;b&gt;double-click&lt;/b&gt; or &lt;kbd&gt;Alt&lt;/kbd&gt;+click grows the selection (clause → paragraph → row/problem → table); &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; nudges it.&lt;br&gt;&lt;kbd&gt;Delete&lt;/kbd&gt; strikes · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;B&lt;/kbd&gt; bold · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; undo · &lt;kbd&gt;Esc&lt;/kbd&gt; deselect. Changes save automatically."><b>点</b>选一个字 / 一个英文词 / 一个标点 / 一整个公式。<b>拖动</b>连选；<kbd>Shift</kbd>+点 从上次的位置连到这里；<kbd>Cmd/Ctrl</kbd>+点 追加或去掉一个；<b>双击</b>或 <kbd>Alt</kbd>+点 扩大选区（短语 → 整段 → 整行/整题 → 整表）；<kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 逐个伸缩。<br><kbd>Delete</kbd> 划掉 · <kbd>Cmd/Ctrl</kbd>+<kbd>B</kbd> 加粗 · <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> 撤销 · <kbd>Esc</kbd> 取消选择。修改自动保存。</p>
+    <p class="wb-help" data-en-html="&lt;b&gt;Click&lt;/b&gt; selects one word, one CJK character, one punctuation mark or one whole formula. &lt;b&gt;Drag&lt;/b&gt; to select a run; &lt;kbd&gt;Shift&lt;/kbd&gt;+click extends from the last click; &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+click adds or removes one unit; &lt;b&gt;double-click&lt;/b&gt; or &lt;kbd&gt;Alt&lt;/kbd&gt;+click grows the selection (clause → paragraph → row/problem → table); &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;&lt;kbd&gt;→&lt;/kbd&gt; nudges it.&lt;br&gt;&lt;kbd&gt;Enter&lt;/kbd&gt; adds typed text next to the selection (click added text to edit it) · &lt;kbd&gt;Delete&lt;/kbd&gt; strikes · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;B&lt;/kbd&gt; bold · &lt;kbd&gt;Cmd/Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; undo · &lt;kbd&gt;Esc&lt;/kbd&gt; deselect. Changes save automatically."><b>点</b>选一个字 / 一个英文词 / 一个标点 / 一整个公式。<b>拖动</b>连选；<kbd>Shift</kbd>+点 从上次的位置连到这里；<kbd>Cmd/Ctrl</kbd>+点 追加或去掉一个；<b>双击</b>或 <kbd>Alt</kbd>+点 扩大选区（短语 → 整段 → 整行/整题 → 整表）；<kbd>Shift</kbd>+<kbd>←</kbd><kbd>→</kbd> 逐个伸缩。<br><kbd>Enter</kbd> 在选中处手打加字（点加上的字可以再改）· <kbd>Delete</kbd> 划掉 · <kbd>Cmd/Ctrl</kbd>+<kbd>B</kbd> 加粗 · <kbd>Cmd/Ctrl</kbd>+<kbd>Z</kbd> 撤销 · <kbd>Esc</kbd> 取消选择。修改自动保存。</p>
    </div>
   </span>
   <span class="pop-host">
@@ -102,3 +104,9 @@
  </div>
 </div>
 <textarea id="wb-copybox" hidden rows="8" aria-label="清单" data-en-aria="Change list"></textarea>
+<div class="wb-insbox" id="wb-insbox" role="dialog" aria-label="加字" data-en-aria="Add text" hidden>
+ <div class="ihead"><span id="wb-ins-title"></span><span class="seg"><button type="button" data-p="b" data-en="Before">加在前面</button><button type="button" data-p="a" data-en="After">加在后面</button></span></div>
+ <textarea id="wb-ins-text" rows="3" placeholder="打字……  Enter 确定 · Shift+Enter 换行 · 公式可写 $...$" data-en-title="" aria-label="要加的字" data-en-aria="Text to add"></textarea>
+ <div class="irow"><label><input type="checkbox" id="wb-ins-nl"> <span data-en="On its own line">另起一行</span></label><span class="sp"></span>
+  <button type="button" class="ghost danger" id="wb-ins-del" data-en="Remove">删掉这段</button><button type="button" class="ghost" id="wb-ins-cancel" data-en="Cancel">取消</button><button type="button" class="ok" id="wb-ins-ok" data-en="Add">加上</button></div>
+</div>

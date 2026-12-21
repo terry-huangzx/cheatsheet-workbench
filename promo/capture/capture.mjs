@@ -26,6 +26,8 @@ const STRIKES = [
 const GROW_CUTS = ['P5 | Diagnostic test', 'P8 | Beta–Binomial', 'P7 | Regression t test'];
 const HIGHLIGHT = 'Mutually exclusive events with positive probability are never independent.';
 const COLOUR = 'Gauss–Markov';
+// typed in after the highlighted sentence with "Add text"
+const INSERT = '（期中第 3 题考过）';
 
 if (!PROBE) { fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true }); }
 const shots = [];
@@ -160,6 +162,28 @@ for (const [gi, GROW_CUT] of GROW_CUTS.entries()) {
     await clickButton('#wb-grow', T + 'grow-' + g, card);
   }
   await clickButton('#wb-del', T + 'grow-strike', card);
+  await page.keyboard.press('Escape');
+}
+// 2c. type a note in after a sentence: click its last unit, "Add text", type, Enter
+{
+  const [, hi] = await unitsOf(HIGHLIGHT);
+  const ibox = await textBox(hi - 8, hi);
+  const p = await centerOf(hi);
+  await moveTo(p.x, p.y, 18);
+  if (!PROBE) await shot('ins-hover', { focus: ibox });
+  await page.mouse.click(p.x, p.y);
+  await page.waitForTimeout(120);
+  await shot('ins-click', { focus: ibox, click: true });
+  await clickButton('#wb-ins', 'ins-open', ibox);
+  const chunks = INSERT.match(/.{1,2}/gu);
+  for (const [k, c] of chunks.entries()) {
+    await page.keyboard.insertText(c);
+    await page.waitForTimeout(60);
+    if (!PROBE) await shot('ins-type' + (k + 1), { focus: ibox });
+  }
+  await page.keyboard.press('Enter');
+  await settle();
+  await shot('ins-done', { focus: ibox });
   await page.keyboard.press('Escape');
 }
 // 3. highlight + colour

@@ -15,7 +15,7 @@ BEAT = 60 / BPM            # 0.6 s = 18 frames
 BAR = 4 * BEAT
 PICKUP = 2 * BEAT          # bar 1 starts at 1.2 s (frame 36)
 DROP_BAR = 2               # drums and bass enter at bar 2 (frame 108)
-LEN = float(sys.argv[1]) if len(sys.argv) > 1 else 56.4
+LEN = float(sys.argv[1]) if len(sys.argv) > 1 else 70.8  # = PROMO_LEN / 30; change both together
 OUTRO_BARS = 2             # drums leave for the last 2 bars
 rng = np.random.default_rng(7)
 

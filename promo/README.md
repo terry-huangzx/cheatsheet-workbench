@@ -1,16 +1,16 @@
 # Promo video
 
-A 67-second launch video for Cheatsheet Workbench (in Chinese), made in code with [Remotion](https://www.remotion.dev). Every screen in it is the real workbench with its Chinese interface: a script drives it in Chrome and records each step.
+A 71-second launch video for Cheatsheet Workbench (in Chinese), made in code with [Remotion](https://www.remotion.dev). Every screen in it is the real workbench with its Chinese interface: a script drives it in Chrome and records each step.
 
 | Time | Scene | Shows |
 |---|---|---|
 | 0–6 s | Hook | 「还在担心 cheatsheet」 + a slot-machine line: 不知道怎么写？→ 不知道删什么？→ 塞不进一页？; the product name lands on the drum drop |
 | 6–14 s | Claude drafts | the repo's prompt kit (CLAUDE.md, one prompt per stage in prompts/, the writing guide) as a file tree; each file lights up as Claude runs that stage, ending at the workbench at 1.03 / 1 页 |
-| 14–43 s | Workbench, one continuous take | the red meter and the spill → drag and 划掉 → 双击 and 扩大选区 to a whole problem → 高亮, 字色, 加粗 → 预览删后 → 0.99, 刚好一页 |
-| 43–49 s | Hand-off | 复制清单 → Claude applies the marks with prompts/05-apply-marks.md; 对不上的标记：0 |
-| 49–54 s | Export | the real one-page PDF, with prompts/06-export.md |
-| 54–61 s | Showcase | 成品范例展示: a real finished two-page exam cheatsheet (Letter, front and back); the camera pushes into one corner so the detail is readable |
-| 61–67 s | Outro | name, one line, the repo URL |
+| 14–47 s | Workbench, one continuous take | the red meter and the spill → drag and 划掉 → 双击 and 扩大选区 to a whole problem → 加字: click a spot, type a note in → 高亮, 字色, 加粗 → 预览删后 → 0.99, 刚好一页 |
+| 47–53 s | Hand-off | 复制清单 → Claude applies the marks with prompts/05-apply-marks.md; 对不上的标记：0 |
+| 53–58 s | Export | the real one-page PDF, with prompts/06-export.md |
+| 58–65 s | Showcase | 成品范例展示: a real finished two-page exam cheatsheet (Letter, front and back); the camera pushes into one corner so the detail is readable |
+| 65–71 s | Outro | name, one line, the repo URL |
 
 ## Make it
 
@@ -20,7 +20,7 @@ npm install
 sh capture/build-demo.sh      # the English demo content at 5.85pt with the Chinese UI, so it starts 0.03 page over
 npm run capture               # drives the workbench, writes public/shots/ and src/shots.json
 pdftoppm -r 400 -jpeg your-cheatsheet.pdf public/final/page   # the two pages for the Showcase scene (not in the repo)
-npm run music                 # synthesises the music bed, public/music/bed.wav (needs numpy)
+npm run music                 # synthesises the 70.8 s music bed, public/music/bed.wav (needs numpy)
 npm run studio                # preview and tweak in Remotion Studio
 npm run render                # out/promo.mp4
 ```

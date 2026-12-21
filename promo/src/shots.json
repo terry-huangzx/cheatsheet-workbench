@@ -514,7 +514,7 @@
    "name": "grow-2-aim",
    "file": "31-grow-2-aim.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -525,7 +525,7 @@
     "h": 50.40625
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -535,7 +535,7 @@
    "name": "grow-2",
    "file": "32-grow-2.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -546,7 +546,7 @@
     "h": 50.40625
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -557,7 +557,7 @@
    "name": "grow-3-aim",
    "file": "33-grow-3-aim.png",
    "cursor": {
-    "x": 519.03125,
+    "x": 591.03125,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -568,7 +568,7 @@
     "h": 50.40625
    },
    "button": {
-    "x": 502.03125,
+    "x": 574.03125,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -578,7 +578,7 @@
    "name": "grow-3",
    "file": "34-grow-3.png",
    "cursor": {
-    "x": 519.03125,
+    "x": 591.03125,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -589,7 +589,7 @@
     "h": 50.40625
    },
    "button": {
-    "x": 502.03125,
+    "x": 574.03125,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -674,7 +674,7 @@
    "name": "g2-grow-2-aim",
    "file": "39-g2-grow-2-aim.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -685,7 +685,7 @@
     "h": 32.65625
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -695,7 +695,7 @@
    "name": "g2-grow-2",
    "file": "40-g2-grow-2.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -706,7 +706,7 @@
     "h": 32.65625
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -717,7 +717,7 @@
    "name": "g2-grow-3-aim",
    "file": "41-g2-grow-3-aim.png",
    "cursor": {
-    "x": 519.03125,
+    "x": 591.03125,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -728,7 +728,7 @@
     "h": 32.65625
    },
    "button": {
-    "x": 502.03125,
+    "x": 574.03125,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -738,7 +738,7 @@
    "name": "g2-grow-3",
    "file": "42-g2-grow-3.png",
    "cursor": {
-    "x": 519.03125,
+    "x": 591.03125,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -749,7 +749,7 @@
     "h": 32.65625
    },
    "button": {
-    "x": 502.03125,
+    "x": 574.03125,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -834,7 +834,7 @@
    "name": "g3-grow-2-aim",
    "file": "47-g3-grow-2-aim.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -845,7 +845,7 @@
     "h": 49.125
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -855,7 +855,7 @@
    "name": "g3-grow-2",
    "file": "48-g3-grow-2.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -866,7 +866,7 @@
     "h": 49.125
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -877,7 +877,7 @@
    "name": "g3-grow-3-aim",
    "file": "49-g3-grow-3-aim.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -888,7 +888,7 @@
     "h": 49.125
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -898,7 +898,7 @@
    "name": "g3-grow-3",
    "file": "50-g3-grow-3.png",
    "cursor": {
-    "x": 510.65625,
+    "x": 582.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -909,7 +909,7 @@
     "h": 49.125
    },
    "button": {
-    "x": 493.65625,
+    "x": 565.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -960,98 +960,8 @@
    "click": true
   },
   {
-   "name": "hl-hover",
-   "file": "53-hl-hover.png",
-   "cursor": {
-    "x": 143.1875,
-    "y": 187.015625
-   },
-   "meter": "1.03 / 1 页 · 超 0.1 栏",
-   "focus": {
-    "x": 36.390625,
-    "y": 181.515625,
-    "w": 218.90625,
-    "h": 25.15625
-   }
-  },
-  {
-   "name": "hl-drag1",
-   "file": "54-hl-drag1.png",
-   "cursor": {
-    "x": 222.15625,
-    "y": 187.015625
-   },
-   "meter": "1.03 / 1 页 · 超 0.1 栏",
-   "focus": {
-    "x": 36.390625,
-    "y": 181.515625,
-    "w": 218.90625,
-    "h": 25.15625
-   }
-  },
-  {
-   "name": "hl-drag2",
-   "file": "55-hl-drag2.png",
-   "cursor": {
-    "x": 246.4375,
-    "y": 187.015625
-   },
-   "meter": "1.03 / 1 页 · 超 0.1 栏",
-   "focus": {
-    "x": 36.390625,
-    "y": 181.515625,
-    "w": 218.90625,
-    "h": 25.15625
-   }
-  },
-  {
-   "name": "hl-drag3",
-   "file": "56-hl-drag3.png",
-   "cursor": {
-    "x": 95.828125,
-    "y": 201.171875
-   },
-   "meter": "1.03 / 1 页 · 超 0.1 栏",
-   "focus": {
-    "x": 36.390625,
-    "y": 181.515625,
-    "w": 218.90625,
-    "h": 25.15625
-   }
-  },
-  {
-   "name": "hl-drag4",
-   "file": "57-hl-drag4.png",
-   "cursor": {
-    "x": 127.4921875,
-    "y": 201.171875
-   },
-   "meter": "1.03 / 1 页 · 超 0.1 栏",
-   "focus": {
-    "x": 36.390625,
-    "y": 181.515625,
-    "w": 218.90625,
-    "h": 25.15625
-   }
-  },
-  {
-   "name": "hl-drag5",
-   "file": "58-hl-drag5.png",
-   "cursor": {
-    "x": 190.3359375,
-    "y": 201.171875
-   },
-   "meter": "1.03 / 1 页 · 超 0.1 栏",
-   "focus": {
-    "x": 36.390625,
-    "y": 181.515625,
-    "w": 218.90625,
-    "h": 25.15625
-   }
-  },
-  {
-   "name": "hl-selected",
-   "file": "59-hl-selected.png",
+   "name": "ins-hover",
+   "file": "53-ins-hover.png",
    "cursor": {
     "x": 218.4765625,
     "y": 201.171875
@@ -1065,10 +975,26 @@
    }
   },
   {
-   "name": "hl-done-aim",
-   "file": "60-hl-done-aim.png",
+   "name": "ins-click",
+   "file": "54-ins-click.png",
    "cursor": {
-    "x": 664.03125,
+    "x": 218.4765625,
+    "y": 201.171875
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   },
+   "click": true
+  },
+  {
+   "name": "ins-open-aim",
+   "file": "55-ins-open-aim.png",
+   "cursor": {
+    "x": 528.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -1079,7 +1005,260 @@
     "h": 25.15625
    },
    "button": {
-    "x": 647.03125,
+    "x": 493.65625,
+    "y": 8.5,
+    "w": 70,
+    "h": 34
+   }
+  },
+  {
+   "name": "ins-open",
+   "file": "56-ins-open.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   },
+   "button": {
+    "x": 493.65625,
+    "y": 8.5,
+    "w": 70,
+    "h": 34
+   },
+   "click": true
+  },
+  {
+   "name": "ins-type1",
+   "file": "57-ins-type1.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "ins-type2",
+   "file": "58-ins-type2.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "ins-type3",
+   "file": "59-ins-type3.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "ins-type4",
+   "file": "60-ins-type4.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "ins-type5",
+   "file": "61-ins-type5.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "ins-type6",
+   "file": "62-ins-type6.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "ins-done",
+   "file": "63-ins-done.png",
+   "cursor": {
+    "x": 528.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 218.90625,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-hover",
+   "file": "64-hl-hover.png",
+   "cursor": {
+    "x": 107.3203125,
+    "y": 187.015625
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-drag1",
+   "file": "65-hl-drag1.png",
+   "cursor": {
+    "x": 178.5625,
+    "y": 187.015625
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-drag2",
+   "file": "66-hl-drag2.png",
+   "cursor": {
+    "x": 201.5859375,
+    "y": 187.015625
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-drag3",
+   "file": "67-hl-drag3.png",
+   "cursor": {
+    "x": 57.515625,
+    "y": 201.171875
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-drag4",
+   "file": "68-hl-drag4.png",
+   "cursor": {
+    "x": 85.75,
+    "y": 201.171875
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-drag5",
+   "file": "69-hl-drag5.png",
+   "cursor": {
+    "x": 142.8046875,
+    "y": 201.171875
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-selected",
+   "file": "70-hl-selected.png",
+   "cursor": {
+    "x": 168.3671875,
+    "y": 201.171875
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   }
+  },
+  {
+   "name": "hl-done-aim",
+   "file": "71-hl-done-aim.png",
+   "cursor": {
+    "x": 727.65625,
+    "y": 25.5
+   },
+   "meter": "1.03 / 1 页 · 超 0.1 栏",
+   "focus": {
+    "x": 36.390625,
+    "y": 181.515625,
+    "w": 203.96875,
+    "h": 25.15625
+   },
+   "button": {
+    "x": 710.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1087,20 +1266,20 @@
   },
   {
    "name": "hl-done",
-   "file": "61-hl-done.png",
+   "file": "72-hl-done.png",
    "cursor": {
-    "x": 664.03125,
+    "x": 727.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
    "focus": {
     "x": 36.390625,
     "y": 181.515625,
-    "w": 218.90625,
+    "w": 203.96875,
     "h": 25.15625
    },
    "button": {
-    "x": 647.03125,
+    "x": 710.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1109,7 +1288,7 @@
   },
   {
    "name": "col-hover",
-   "file": "62-col-hover.png",
+   "file": "73-col-hover.png",
    "cursor": {
     "x": 294.890625,
     "y": 698.515625
@@ -1124,7 +1303,7 @@
   },
   {
    "name": "col-drag1",
-   "file": "63-col-drag1.png",
+   "file": "74-col-drag1.png",
    "cursor": {
     "x": 311.6640625,
     "y": 698.515625
@@ -1139,7 +1318,7 @@
   },
   {
    "name": "col-drag2",
-   "file": "64-col-drag2.png",
+   "file": "75-col-drag2.png",
    "cursor": {
     "x": 311.6640625,
     "y": 698.515625
@@ -1154,7 +1333,7 @@
   },
   {
    "name": "col-selected",
-   "file": "65-col-selected.png",
+   "file": "76-col-selected.png",
    "cursor": {
     "x": 328.5234375,
     "y": 698.515625
@@ -1169,9 +1348,9 @@
   },
   {
    "name": "col-done-aim",
-   "file": "66-col-done-aim.png",
+   "file": "77-col-done-aim.png",
    "cursor": {
-    "x": 601.65625,
+    "x": 673.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -1182,7 +1361,7 @@
     "h": 11
    },
    "button": {
-    "x": 584.65625,
+    "x": 656.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1190,9 +1369,9 @@
   },
   {
    "name": "col-done",
-   "file": "67-col-done.png",
+   "file": "78-col-done.png",
    "cursor": {
-    "x": 601.65625,
+    "x": 673.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -1203,7 +1382,7 @@
     "h": 11
    },
    "button": {
-    "x": 584.65625,
+    "x": 656.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1212,9 +1391,9 @@
   },
   {
    "name": "bold-done-aim",
-   "file": "68-bold-done-aim.png",
+   "file": "79-bold-done-aim.png",
    "cursor": {
-    "x": 709.65625,
+    "x": 781.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -1225,7 +1404,7 @@
     "h": 11
    },
    "button": {
-    "x": 692.65625,
+    "x": 764.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1233,9 +1412,9 @@
   },
   {
    "name": "bold-done",
-   "file": "69-bold-done.png",
+   "file": "80-bold-done.png",
    "cursor": {
-    "x": 709.65625,
+    "x": 781.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -1246,7 +1425,7 @@
     "h": 11
    },
    "button": {
-    "x": 692.65625,
+    "x": 764.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1255,18 +1434,18 @@
   },
   {
    "name": "marked",
-   "file": "70-marked.png",
+   "file": "81-marked.png",
    "cursor": {
-    "x": 709.65625,
+    "x": 781.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏"
   },
   {
    "name": "preview-cuts-aim",
-   "file": "71-preview-cuts-aim.png",
+   "file": "82-preview-cuts-aim.png",
    "cursor": {
-    "x": 800.65625,
+    "x": 872.65625,
     "y": 25.5
    },
    "meter": "1.03 / 1 页 · 超 0.1 栏",
@@ -1277,7 +1456,7 @@
     "h": 34
    },
    "button": {
-    "x": 783.65625,
+    "x": 855.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1285,9 +1464,9 @@
   },
   {
    "name": "preview-cuts",
-   "file": "72-preview-cuts.png",
+   "file": "83-preview-cuts.png",
    "cursor": {
-    "x": 760.65625,
+    "x": 832.65625,
     "y": 175.5
    },
    "meter": "0.99 / 1 页",
@@ -1298,7 +1477,7 @@
     "h": 34
    },
    "button": {
-    "x": 783.65625,
+    "x": 855.65625,
     "y": 8.5,
     "w": 34,
     "h": 34
@@ -1307,9 +1486,9 @@
   },
   {
    "name": "fits",
-   "file": "73-fits.png",
+   "file": "84-fits.png",
    "cursor": {
-    "x": 760.65625,
+    "x": 832.65625,
     "y": 175.5
    },
    "meter": "0.99 / 1 页",
@@ -1322,14 +1501,20 @@
   },
   {
    "name": "copy-list",
-   "file": "74-copy-list.png",
+   "file": "85-copy-list.png",
    "cursor": {
     "x": 1659,
     "y": 25.5
    },
    "meter": "0.99 / 1 页",
-   "list": "工作台修改（8 处）:\n划线 [01 | Probability rules] Inclusion–exclusion for 3 sets adds back the triple intersection.\n划线 [07 | Hypothesis tests] Neyman–Pearson: the likelihood-ratio test is most powerful for simple vs simple.\n划线 [12 | Time series basics] Common roots cancel ⇒ over-parameterised.\n划线 [Worked problems] P5 | Diagnostic testPrev 1%, sens 0.95, FPR 0.05 ⇒ $P(D\\mid+)=\\frac{0.0095}{0.0095+0.0495}=0.161$.\n划线 [Worked problems] P7 | Regression t test$n=30,p=2,\\hat\\beta_1=1.8,\\mathrm{SE}=0.6$⇒ $t=3>2.052$; CI $(0.57,3.03)$.P8 | Beta–BinomialBeta(2,2) prior, 7/10 ⇒ Beta(9,5), mean $0.643$.\n加粗 [08 | Linear regression] Gauss–Markov\n字色#c81e1e [08 | Linear regression] Gauss–Markov\n高亮#fff3a3 [01 | Probability rules] Mutually exclusive events with positive probability are neverindependent."
+   "list": "工作台修改（9 处）:\n划线 [01 | Probability rules] Inclusion–exclusion for 3 sets adds back the triple intersection.\n划线 [07 | Hypothesis tests] Neyman–Pearson: the likelihood-ratio test is most powerful for simple vs simple.\n划线 [12 | Time series basics] Common roots cancel ⇒ over-parameterised.\n划线 [Worked problems] P5 | Diagnostic testPrev 1%, sens 0.95, FPR 0.05 ⇒ $P(D\\mid+)=\\frac{0.0095}{0.0095+0.0495}=0.161$.\n划线 [Worked problems] P7 | Regression t test$n=30,p=2,\\hat\\beta_1=1.8,\\mathrm{SE}=0.6$⇒ $t=3>2.052$; CI $(0.57,3.03)$.P8 | Beta–BinomialBeta(2,2) prior, 7/10 ⇒ Beta(9,5), mean $0.643$.\n加粗 [08 | Linear regression] Gauss–Markov\n字色#c81e1e [08 | Linear regression] Gauss–Markov\n高亮#fff3a3 [01 | Probability rules] Mutually exclusive events with positive probability are neverindependent\n加字 [01 | Probability rules] 在「…are never independent.」后面：（期中第 3 题考过）",
+   "button": {
+    "x": 1611,
+    "y": 8.5,
+    "w": 96,
+    "h": 34
+   }
   }
  ],
- "list": "工作台修改（8 处）:\n划线 [01 | Probability rules] Inclusion–exclusion for 3 sets adds back the triple intersection.\n划线 [07 | Hypothesis tests] Neyman–Pearson: the likelihood-ratio test is most powerful for simple vs simple.\n划线 [12 | Time series basics] Common roots cancel ⇒ over-parameterised.\n划线 [Worked problems] P5 | Diagnostic testPrev 1%, sens 0.95, FPR 0.05 ⇒ $P(D\\mid+)=\\frac{0.0095}{0.0095+0.0495}=0.161$.\n划线 [Worked problems] P7 | Regression t test$n=30,p=2,\\hat\\beta_1=1.8,\\mathrm{SE}=0.6$⇒ $t=3>2.052$; CI $(0.57,3.03)$.P8 | Beta–BinomialBeta(2,2) prior, 7/10 ⇒ Beta(9,5), mean $0.643$.\n加粗 [08 | Linear regression] Gauss–Markov\n字色#c81e1e [08 | Linear regression] Gauss–Markov\n高亮#fff3a3 [01 | Probability rules] Mutually exclusive events with positive probability are neverindependent."
+ "list": "工作台修改（9 处）:\n划线 [01 | Probability rules] Inclusion–exclusion for 3 sets adds back the triple intersection.\n划线 [07 | Hypothesis tests] Neyman–Pearson: the likelihood-ratio test is most powerful for simple vs simple.\n划线 [12 | Time series basics] Common roots cancel ⇒ over-parameterised.\n划线 [Worked problems] P5 | Diagnostic testPrev 1%, sens 0.95, FPR 0.05 ⇒ $P(D\\mid+)=\\frac{0.0095}{0.0095+0.0495}=0.161$.\n划线 [Worked problems] P7 | Regression t test$n=30,p=2,\\hat\\beta_1=1.8,\\mathrm{SE}=0.6$⇒ $t=3>2.052$; CI $(0.57,3.03)$.P8 | Beta–BinomialBeta(2,2) prior, 7/10 ⇒ Beta(9,5), mean $0.643$.\n加粗 [08 | Linear regression] Gauss–Markov\n字色#c81e1e [08 | Linear regression] Gauss–Markov\n高亮#fff3a3 [01 | Probability rules] Mutually exclusive events with positive probability are neverindependent\n加字 [01 | Probability rules] 在「…are never independent.」后面：（期中第 3 题考过）"
 }
