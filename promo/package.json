@@ -1,0 +1,26 @@
+{
+  "name": "cheatsheet-workbench-promo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Promo video for cheatsheet-workbench, built with Remotion",
+  "scripts": {
+    "capture": "node capture/capture.mjs",
+    "studio": "remotion studio",
+    "music": "python3 music/make_music.py",
+    "render": "remotion render Promo out/promo.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/transitions": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "remotion": "4.0.550",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3",
+    "playwright-core": "1.66.1"
+  }
+}
