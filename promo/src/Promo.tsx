@@ -6,6 +6,7 @@ import {Draft, DRAFT_LEN} from './scenes/Draft';
 import {Edit, EDIT_LEN} from './scenes/Edit';
 import {Handoff, HANDOFF_LEN} from './scenes/Handoff';
 import {Export, EXPORT_LEN} from './scenes/Export';
+import {Showcase, SHOWCASE_LEN} from './scenes/Showcase';
 import {Outro, OUTRO_LEN} from './scenes/Outro';
 
 // Hard cuts only, and every scene length is a whole number of beats (18 frames),
@@ -16,6 +17,7 @@ const scenes: [string, number, React.FC][] = [
   ['Workbench', EDIT_LEN, Edit],
   ['Hand-off to Claude', HANDOFF_LEN, Handoff],
   ['Export', EXPORT_LEN, Export],
+  ['Showcase', SHOWCASE_LEN, Showcase],
   ['Outro', OUTRO_LEN, Outro],
 ];
 export const PROMO_LEN = scenes.reduce((a, [, d]) => a + d, 0);

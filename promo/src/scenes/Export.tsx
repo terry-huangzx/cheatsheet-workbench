@@ -4,6 +4,7 @@ import {AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame} from 'remot
 import {Backdrop} from '../components/Backdrop';
 import {Caption} from '../components/Caption';
 import {C, OUT, SANS, clamp} from '../theme';
+import {FilePill} from '../components/PromptKit';
 
 export const EXPORT_LEN = 144;
 
@@ -23,6 +24,7 @@ export const Export: React.FC = () => {
           </div>
         </div>
       </AbsoluteFill>
+      <div style={{position: 'absolute', left: 1290, top: 250}}><FilePill file="prompts/06-export.md" note="PDF 正好 N 页" at={20} /></div>
       <Caption text="导出 PDF，*打印*就能带进考场" from={30} to={EXPORT_LEN - 6} />
     </Backdrop>
   );
