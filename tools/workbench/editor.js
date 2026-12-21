@@ -202,6 +202,7 @@ SHEET.addEventListener('click', e => {
   const u = e.target.closest('.u'); if (!u) return;
   e.preventDefault();
   if (moved) { moved = false; return; }
+  if (e.detail > 1) return; // 2nd click of a double-click: leave the selection for dblclick to grow
   const i = +u.dataset.u;
   if (e.altKey) { if (!sel.has(i)) setSel(new Set([i])); grow(); anchor = cursor = i; return; }
   if (e.shiftKey && anchor !== null) setSel(new Set([...sel, ...range(anchor, i)]));

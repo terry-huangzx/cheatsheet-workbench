@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
-<title>Demo 工作台</title>
+<title>Demo · Statistics &amp; Time Series Cheatsheet</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 /* ===== page: Letter, 3 columns, 1 side. Change size/margin/columns here and pass the same to wb.py build ===== */
@@ -834,6 +834,7 @@ SHEET.addEventListener('click', e => {
   const u = e.target.closest('.u'); if (!u) return;
   e.preventDefault();
   if (moved) { moved = false; return; }
+  if (e.detail > 1) return; // 2nd click of a double-click: leave the selection for dblclick to grow
   const i = +u.dataset.u;
   if (e.altKey) { if (!sel.has(i)) setSel(new Set([i])); grow(); anchor = cursor = i; return; }
   if (e.shiftKey && anchor !== null) setSel(new Set([...sel, ...range(anchor, i)]));
