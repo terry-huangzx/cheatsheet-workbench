@@ -35,7 +35,7 @@
 
 完整流程见 [`docs/workflow.md`](docs/workflow.md)，每个阶段都写了要做什么、产出什么、怎么检查。
 
-**最重要的一份文档是 [`docs/note-writing-for-claude.md`](docs/note-writing-for-claude.md)**：写给 Claude 的指令，教它怎么写笔记，用户才看得懂。里面每条规则，都是一整个学期里用户指着 Claude 写的东西说「看不懂」「错了」之后定下的，包括先讲动机、每个符号讲清楚、小数字例子、一个概念集中一处、只说有出处的话，以及 Markdown 公式会静默失效的地方。讲义还没理顺的话，可以先用 [`prompts/extra-study-notes.md`](prompts/extra-study-notes.md) 逐讲做学习笔记。
+**最重要的一份文档是 [`docs/note-writing-for-claude.md`](docs/note-writing-for-claude.md)**：写给 Claude 的指令，教它怎么写笔记，用户才看得懂（[English](docs/note-writing-for-claude.en.md)）。里面每条规则，都是一整个学期里用户指着 Claude 写的东西说「看不懂」「错了」之后定下的，包括先讲动机、每个符号讲清楚、小数字例子、一个概念集中一处、只说有出处的话，以及 Markdown 公式会静默失效的地方。讲义还没理顺的话，可以先用 [`prompts/extra-study-notes.md`](prompts/extra-study-notes.md) 逐讲做学习笔记。
 
 ## 工作台
 
@@ -79,7 +79,7 @@ python3 tools/wb.py export  build/workbench.html build/clean.html --marks marks.
 
 ```
 CLAUDE.md              给 Claude 的总指令（流程 + 硬规则）
-docs/note-writing-for-claude.md  给 Claude：怎么写笔记用户才看得懂（一学期纠正出来的，最重要）
+docs/note-writing-for-claude.md  给 Claude：怎么写笔记用户才看得懂（一学期纠正出来的，最重要；英文版 .en.md）
 docs/workflow.md       七个阶段的完整说明
 docs/analysis.md       阶段 2：怎么从笔记和往年题决定放什么
 docs/authoring-spec.md 阶段 3：cheatsheet HTML 的写法规范
